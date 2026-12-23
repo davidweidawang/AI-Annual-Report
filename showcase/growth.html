@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AI 年度报告</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#080911;--fg:#f4f6ff;--dim:#b1b4c9;--accent:#acfff2;--on:#10141e;--line:#ffffff27;--soft:#ffffff09;--title:"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace;--radius:18px;color-scheme:dark}
+[data-theme=paper]{--bg:#f5eedf;--fg:#272e29;--dim:#665f53;--accent:#a03620;--on:#fff9eb;--line:#543b242e;--soft:#87693309;--title:"Songti SC","STSong","Noto Serif CJK SC",serif;--radius:2px;color-scheme:light}
+[data-theme=pop]{--bg:#2534d1;--fg:white;--dim:#e0e5ff;--accent:#e4ff58;--on:#141351;--line:#ffffff55;--soft:#10168a4a;--radius:30px}
+html{scroll-behavior:smooth;scroll-padding-top:78px}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+body,button,select{font-synthesis:none}button,a,select{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button,select{background:none;border:0;padding:0}a:hover,button:hover{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+p,h1,h2,h3{margin:0}h1,h2,h3{font-family:var(--title);text-wrap:balance;line-height:1.25}h2{font-size:clamp(34px,4.2vw,64px);letter-spacing:-.035em;margin:16px 0 36px}h3{font-size:clamp(22px,2vw,30px);margin:12px 0 16px}p{color:var(--dim);line-height:1.95}
+.wrap{width:min(88%,1320px);margin:auto}header{position:sticky;top:0;z-index:4;background:var(--bg)}.bar,.brand,nav,.tools,.actions,.rail,.label,.stats{display:flex;align-items:center}.bar{height:76px;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font:700 19px/1 Arial,sans-serif;letter-spacing:-.055em;gap:10px}.brand svg{color:var(--accent)}nav{gap:clamp(16px,2.5vw,44px);font-size:14px;color:var(--dim)}.tools{gap:10px}.tools>*{border:1px solid var(--line);border-radius:30px;font-size:13px;height:38px}.tools button{width:38px;display:grid;place-items:center}.tools label{position:relative}.tools label:after{content:"⌄";right:15px;position:absolute;top:4px;pointer-events:none}.tools select{appearance:none;padding:0 34px 0 16px;height:100%}option{background:var(--bg)}
+#cover{position:relative;isolation:isolate}.hero{position:relative;display:flex;align-items:center;min-height:max(570px,calc(100svh - 212px));padding:66px 0}.copy{width:48%;position:relative}.eyebrow,.label,.rail,.tag,small{font:500 12px/1.6 var(--mono);letter-spacing:.11em}.eyebrow,.tag,.label{color:var(--accent)}.label{gap:15px}.label:before{content:"";width:34px;height:1px;background:currentColor}.tag{border:1px solid var(--line);padding:3px 10px;border-radius:30px;font:12px/1.5 system-ui;letter-spacing:.08em;color:var(--dim)}
+h1{font-size:clamp(62px,7.5vw,120px);letter-spacing:-.055em;line-height:1.09;margin:30px 0 24px;font-weight:650}h1 span{display:block}
+[data-theme=signal] h1{background:linear-gradient(118deg,#fff 27%,#e1ddff 59%,#9b99f9);background-clip:text;color:transparent}
+[data-theme=paper] h1{font-weight:700;letter-spacing:-.025em}[data-theme=pop] h1{font-weight:900;transform:skew(-6deg);letter-spacing:-.075em}[data-theme=pop] h1 span:last-child{color:var(--accent)}
+#lead{font-size:clamp(16px,1.35vw,21px);max-width:24em;line-height:1.85;letter-spacing:.015em}.actions{gap:26px;margin-top:36px;font-weight:550;font-size:15px}.cta{display:inline-flex;align-items:center;justify-content:center;gap:20px;background:var(--accent);color:var(--on);padding:13px 25px;border-radius:40px}.cta:hover{color:var(--on);filter:brightness(.92)}.secondary{border-bottom:1px solid var(--line);padding:5px 0}
+.art{position:absolute;z-index:-1;width:64%;right:-5%;height:100%;display:grid;place-items:center;pointer-events:none}.art canvas{width:100%;height:auto;display:block;max-height:100%;object-fit:contain}.rail{border-top:1px solid var(--line);padding:26px 0 34px;justify-content:space-between;color:var(--dim);gap:4%}.rail strong{color:var(--fg);font-size:14px;letter-spacing:.1em;white-space:nowrap}.rail a{flex:1;min-width:0;display:grid;justify-items:center;gap:9px;padding:5px 0}.rail a:before{content:"";height:14px;width:2px;background:currentColor}.rail a.has:before{background:var(--accent);box-shadow:5px 3px 0 -0.4px var(--line),-5px -3px 0 -0.4px var(--line)}.rail a:hover{transform:translateY(-3px)}
+.chapter{padding:clamp(58px,8vw,120px) 0;border-top:1px solid var(--line)}.intro{max-width:48em;margin:-10px 0 28px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel,details{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,44px)}.panel:only-child{grid-column:1/-1}.panel p{max-width:46em}.months,.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-bottom:24px}.months button,.heat button,.heat span{font-family:var(--mono);font-size:14px;padding:10px 0;border-radius:6px;border:1px solid var(--line);text-align:center}.months .empty{border-style:dashed;color:var(--dim)}.months [aria-pressed=true],.heat button{background:var(--accent);color:var(--on)}.heat span{color:var(--dim)}.heat{margin:16px 0 0}.heat button:hover{outline:2px solid var(--fg)}.stats{gap:36px;flex-wrap:wrap;margin-bottom:28px}.stats b{font:500 38px/1.2 var(--mono);margin-right:8px;color:var(--accent)}summary{cursor:pointer}details{padding:20px 24px;margin:14px 0}summary strong{font-size:20px}summary small{margin-left:14px;color:var(--dim)}details .grid{margin-top:20px}.evidence{font-size:14px;color:var(--accent);margin:16px 12px 0 0;text-decoration:underline;text-underline-offset:4px}.panel h4{margin:20px 0 2px;color:var(--fg)}.panel p+p{margin-top:12px}
+#letter{max-width:800px;margin:auto;padding-bottom:15vh}#letter p{font:clamp(19px,2vw,26px)/2 var(--title);color:var(--fg);margin:28px 0}footer{padding:24px 0 50px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px}
+@media(max-width:1000px){nav{display:none}.art{width:60%;right:-6%}.copy{width:50%}.rail{gap:2%}.hero{min-height:540px}h1{font-size:7.7vw}}
+@media(max-width:740px){.bar{height:62px}.brand{font-size:16px;gap:6px}.brand svg{width:26px}.tools{gap:5px}.tools>*{height:34px;font-size:12px}.tools button{width:34px}.tools select{padding:0 24px 0 10px}.tools label:after{right:9px}.hero{display:flex;flex-direction:column;padding:32px 0 0;align-items:stretch;min-height:0}.art{position:relative;width:108%;right:auto;margin:-4% -4% -3%;order:2}.copy{width:100%}h1{font-size:clamp(48px,13vw,78px);margin:18px 0 16px;line-height:1.1}.label{gap:10px;font-size:11px}.label:before{width:20px}.actions{margin-top:19px;font-size:14px;gap:20px}.cta{padding:10px 18px;gap:12px}#lead{font-size:15px;max-width:none}.rail{padding:16px 0;letter-spacing:0;font-size:11px}.rail strong{display:none}.grid{grid-template-columns:1fr}.months,.heat{grid-template-columns:repeat(6,1fr)}.stats{gap:14px;font-size:13px}.stats b{font-size:26px;margin-right:4px}details{padding:16px}summary small{display:block;margin:6px 0 0}.chapter h2{margin-bottom:26px}.panel{padding:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}html.paused{scroll-behavior:auto}
+.prompt{border-left:2px solid var(--accent);padding-left:16px;margin:18px 0 0;color:var(--fg);font-size:15px;line-height:1.8}
+.prompt b{display:block;font:600 13px/2 var(--mono);color:var(--accent)}
+.activity{margin:0 0 24px;font-size:15px;font-variant-numeric:tabular-nums}
+.activity strong{display:block;color:var(--fg)}
+/* Illustrated edition */
+.illustrated[data-theme=signal]{--bg:#090f18;--accent:#ffcd80;--dim:#c0cbd8;--soft:#a2c8f708}
+:root{--chat:#68dccd;--code:#b3a7ff}
+[data-theme=paper]{--chat:#257365;--code:#b45432}
+[data-theme=pop]{--chat:#e4ff58;--code:#ffb89a}
+.illustrated .art{display:none}
+.illustrated .hero{min-height:clamp(555px,calc(100svh - 237px),900px);padding:56px 0 64px}
+.illustrated .wrap{width:min(88%,1340px)}
+.illustrated .copy{width:54%;z-index:1}
+.illustrated .bar{border:0;height:70px}
+.illustrated .hero h1{font-size:clamp(64px,7vw,116px);font-weight:700;line-height:1.1;letter-spacing:-.045em;margin:25px 0 24px;color:var(--fg);background:none}
+.illustrated .hero h1 span:last-child{color:var(--accent)}
+.illustrated #lead{max-width:23em;color:var(--fg);text-wrap:pretty}
+.illustrated .actions{margin-top:28px;gap:14px}
+.illustrated .secondary{padding:12px 22px;border:1px solid #ffffff55;border-radius:40px;background:#09152d44;color:white;backdrop-filter:blur(12px)}
+.illustrated .rail{display:none}
+.illustrated .label .tag{border-color:currentColor;color:var(--fg);opacity:.85}
+.panorama{position:absolute;inset:0 calc(50% - 50vw);overflow:hidden;z-index:-1;isolation:isolate}
+.panorama>img{width:100%;height:100%;display:block;object-fit:cover;object-position:58% 52%}
+.panorama:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 17%,transparent 68%),linear-gradient(0deg,var(--bg) 0%,transparent 26%)}
+.illustrated[data-theme=paper] .panorama:after{background:linear-gradient(90deg,var(--bg) 0%,#f5eedfea 24%,transparent 69%),linear-gradient(0deg,var(--bg),transparent 19%)}
+.illustrated[data-theme=paper] .secondary{background:#37291cbb}
+.illustrated[data-theme=paper] .hero h1{font-weight:800}
+.illustrated[data-theme=pop] .hero h1{font-weight:900}
+.motes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.motes i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe5a8;box-shadow:0 0 10px 2px #ffcf7666;animation:floatup 11s linear infinite}
+@keyframes floatup{0%{opacity:0;transform:translate(0,90px)}30%{opacity:.85}90%{opacity:0}100%{opacity:0;transform:translate(60px,-190px)}}
+@keyframes unveil{from{opacity:.35}to{opacity:1}}
+html:not(.paused) .unveil{animation:unveil .55s ease-out}
+.paused .motes i{animation-play-state:paused;display:none}
+.pager{position:absolute;right:0;bottom:34px;display:flex;align-items:center;gap:9px;color:#fff}
+.pager .where{border-radius:40px;padding:9px 16px;background:#0813279e;backdrop-filter:blur(9px);font-size:14px;display:flex;align-items:center;gap:12px}
+.pager .where span{font:12px var(--mono);color:#ffdaa0;letter-spacing:.12em}
+.pager button,.zoom{width:44px;height:44px;border:1px solid #ffffff70;border-radius:50%;background:#07122665;display:grid;place-items:center;color:white;backdrop-filter:blur(10px);font:22px Arial}
+.pager button:hover,.zoom:hover{background:#141e30;color:#ffd892}
+.strip{display:grid;gap:13px;padding:10px 0 26px;grid-template-columns:repeat(var(--length),minmax(0,1fr))}
+.strip button{position:relative;overflow:hidden;isolation:isolate;border-radius:12px;text-align:left;font-size:14px;padding:0;min-height:90px;aspect-ratio:1.85;width:100%;color:white;display:flex;align-items:end}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s;z-index:-2}
+.strip button:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#050a16eb,transparent 78%);z-index:-1}
+.strip span{padding:22px 10px 9px 13px;line-height:1.35;font-weight:550;text-shadow:0 1px 5px #000}
+.strip button:before{content:attr(data-idx);position:absolute;top:10px;left:10px;padding:3px 7px;font:11px var(--mono);background:#0a122da8;border-radius:25px;color:#fff}
+.strip button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
+.strip button:hover img{transform:scale(1.055)}
+.story-photo{position:relative;overflow:hidden;isolation:isolate;min-width:0;background:var(--soft);margin:0;border-radius:var(--radius)}
+.story-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.story-photo button{width:100%;display:block;height:100%;position:relative;cursor:zoom-in}
+.story-photo .zoom{position:absolute;right:16px;top:16px;font-size:18px}
+.story-photo button:hover img{transform:scale(1.02)}
+.story-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:62px 24px 16px;background:linear-gradient(transparent,#071021dd);color:#fff;pointer-events:none;line-height:1.5;font-size:17px}
+.story-photo figcaption small{display:block;font-size:11px;color:#ffe0b6;margin-bottom:4px}
+.visual-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;margin-bottom:26px}
+.visual-row .story-photo{aspect-ratio:1.85}
+.visual-row .story-photo:only-child{aspect-ratio:2.85}
+#letter .story-photo{aspect-ratio:1.8;margin:16px 0 40px}
+#letter .visual-row{display:block}
+.illustrated #letter{max-width:960px}
+.illustrated #letter p{max-width:32em;margin:26px auto}
+.illustrated #letter h2,.illustrated #letter .eyebrow{text-align:center}
+.illustrated #letter h2{margin-bottom:38px}
+dialog{padding:0;max-width:min(94vw,1500px);border:0;border-radius:14px;background:#0d1422;color:white;overflow:auto}
+dialog::backdrop{background:#04060be6}
+dialog img{display:block;width:100%;max-height:76svh;object-fit:contain}
+dialog .close{position:absolute;top:12px;right:12px;color:white;background:#081324cc;width:42px;height:42px;border-radius:50%;font-size:25px}
+dialog .caption{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;color:white;gap:18px}
+dialog .caption button{color:#ffd697}
+.mini-chart{display:flex;align-items:stretch;gap:clamp(2px,1vw,18px);margin:28px 0 18px;position:relative}
+.mini-chart button{flex:1;display:flex;flex-direction:column;align-items:center;border-bottom:2px solid transparent;gap:10px;min-width:0;padding:8px 0 10px;transition:background .2s;border-radius:10px 10px 0 0}
+.mini-chart button:hover,.mini-chart button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.mini-chart .columns{width:100%;height:128px;display:flex;justify-content:center;align-items:end;gap:4%;max-width:70px}
+.mini-chart i{display:block;border-radius:5px 5px 1px 1px;width:34%;background:var(--chat);transform-origin:bottom}
+.mini-chart i+i{background:var(--code)}
+html:not(.paused) .mini-chart.play i{animation:bars .75s both cubic-bezier(.23,.9,.34,1)}
+@keyframes bars{from{transform:scaleY(.03)}to{transform:scaleY(1)}}
+.mini-chart small{font-size:13px}
+.has-chart .months{display:none}
+.activity .key{display:flex;align-items:center;gap:20px;flex-wrap:wrap;line-height:1.45}
+.activity .key b{font:600 clamp(20px,2.6vw,36px) var(--title);letter-spacing:-.03em}
+.key span{white-space:nowrap}
+.key span:before{content:"";display:inline-block;margin-right:8px;width:10px;height:10px;background:var(--chat);border-radius:2px}
+.key span+span:before{background:var(--code)}
+p.activity{font-size:16px;color:var(--fg)}
+.activity .hint{font-size:14px;line-height:1.6;margin:6px 0}
+.recap{display:grid;grid-template-columns:1.32fr 1fr;gap:18px;margin-bottom:28px}
+.recap .story-photo{min-height:320px}
+.breakdown{display:flex;align-items:center;justify-content:space-around;gap:20px;border:1px solid var(--line);padding:28px;background:var(--soft);border-radius:var(--radius)}
+.donut{position:relative;width:min(52%,220px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;isolation:isolate;flex-shrink:0}
+.donut:before{position:absolute;content:"";inset:12%;border-radius:50%;background:var(--bg);z-index:-1}
+.donut strong{font-size:clamp(24px,3.2vw,48px);text-align:center;font-family:var(--mono);line-height:1.3}
+.donut small{display:block;color:var(--dim);letter-spacing:0}
+.breakdown ul{padding:0;list-style:none;min-width:34%;margin:0}
+.breakdown li{display:flex;gap:9px;align-items:center;justify-content:space-between;padding:6px 0;font-size:15px;white-space:nowrap}
+.breakdown li i{display:inline-block;margin-right:8px;border-radius:50%;height:9px;width:9px}
+.illustrated #life .panel{padding:24px}
+.illustrated #portrait .panel:last-child:nth-child(odd){grid-column:1/-1}
+.illustrated #life details summary{font-weight:600}
+.illustrated #questions h3{font-size:clamp(23px,2.3vw,32px);line-height:1.4;text-wrap:pretty}
+.illustrated .chapter{padding:clamp(60px,6.5vw,100px) 0}
+@media(max-width:1000px){
+.strip{gap:9px}.strip button{aspect-ratio:1.35}.strip span{font-size:12px;padding-left:8px}
+.illustrated .hero{min-height:540px}.illustrated .hero h1{font-size:7.6vw}
+.recap{grid-template-columns:1fr 1fr}.breakdown{padding:16px;gap:10px}.recap .story-photo{min-height:230px}
+}
+@media(max-width:740px){
+.illustrated .hero{display:flex;justify-content:end;position:relative;min-height:clamp(540px,73svh,740px);padding:0 0 16px}
+.illustrated .bar{height:60px}
+.illustrated .hero .copy{width:100%;margin-top:160px}
+.illustrated .hero h1{font-size:clamp(48px,13.3vw,75px);margin:14px 0 16px}
+.illustrated .hero .actions{gap:10px;margin-top:18px}
+.illustrated .hero .secondary{padding:9px 13px}
+.illustrated .panorama:after,.illustrated[data-theme=paper] .panorama:after{background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 98%,transparent) 23%,color-mix(in srgb,var(--bg) 76%,transparent) 46%,transparent 75%)}
+.panorama>img{height:75%;object-position:63% center}
+.pager{position:relative;bottom:auto;right:auto;justify-content:end;margin-top:18px}
+.pager .where{margin-right:auto;gap:7px;font-size:12px;padding:8px 12px}
+.pager button{width:36px;height:36px;background:var(--soft);color:var(--fg);border-color:var(--line)}
+.strip{grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 0 24px}
+.strip button{min-height:74px;aspect-ratio:1.5;border-radius:8px}
+.strip button:before{display:none}
+.strip span{font-size:11px;padding:18px 4px 6px 6px}
+.visual-row .story-photo:only-child,.visual-row .story-photo,#letter .story-photo{aspect-ratio:1.5}
+.story-photo figcaption{padding:40px 16px 14px;font-size:15px}
+.recap{grid-template-columns:1fr}.recap .story-photo{width:100%;min-height:0;aspect-ratio:1.6}
+.activity .key{gap:10px;font-size:13px}.activity .key b{flex-basis:100%}.mini-chart .columns{height:90px}.mini-chart small{font-size:11px;letter-spacing:0}
+.mini-chart button{gap:5px}.mini-chart{margin:14px 0}
+.breakdown{padding:22px}.breakdown li{font-size:14px}
+.illustrated #life .panel{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:740px){
+.strip button,.pager,.recap .story-photo,.visual-row .story-photo{min-width:0}
+.recap,.visual-row{grid-template-columns:minmax(0,1fr)}
+.illustrated .hero .label{width:fit-content;padding:4px 10px;gap:9px;background:var(--bg);border-radius:30px}
+.illustrated .hero .label .tag{padding:0 0 0 7px;border-radius:0;border:0;border-left:1px solid var(--line);font-size:10px}
+.illustrated .hero .label:before{display:none}
+.illustrated .hero .label span{letter-spacing:.06em}
+.illustrated .hero .label{font-size:10px}
+.illustrated .copy{isolation:isolate}
+.illustrated .hero .label{opacity:.9}
+}
+@media(min-width:741px) and (max-width:1150px){.illustrated .hero #lead{max-width:21em}.illustrated .hero .copy{width:46%}}
+.mini-chart button:not([aria-pressed=true]):hover{background:var(--soft);border-color:transparent}
+
+/* Follow one question across both tools. */
+.dual .label:before{display:none}
+.dual .label{font:600 14px/1.45 -apple-system,system-ui,sans-serif;letter-spacing:.02em}
+.dual #edition{border-left:2px solid var(--accent);padding-left:12px}
+.dual .hero .copy{width:49%}
+.dual #lead{text-wrap:pretty;line-height:1.72}
+.dual .hero .cta{gap:12px}
+.dual .hero .secondary{background:#0e162362}
+.dual .hero .secondary:hover{background:#0e1623ba}
+#threads{--frame-gap:24px}
+#threads h2{margin:18px 0 24px;font-size:clamp(34px,3.6vw,58px);text-wrap:pretty}
+#threads .bundleTop{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+#threads .bundleTop span{color:var(--dim);font-size:14px;letter-spacing:0}
+.switchline{display:flex;gap:10px;flex-wrap:wrap}
+.switchline button{padding:8px 16px;border:1px solid var(--line);border-radius:36px;font-size:14px;line-height:1.5}
+.switchline button[aria-pressed=true]{color:var(--on);background:var(--accent);border-color:transparent;font-weight:600}
+.bookmark{display:grid;gap:var(--frame-gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:20px 0 24px}
+.trace{position:relative;text-align:left;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.trace .track{height:50px;display:flex;gap:12px;align-items:center;position:relative;font:500 14px var(--mono);letter-spacing:.05em}
+.trace .track:after{content:'';height:1px;flex:1;background:var(--line);margin-right:calc(-1 * var(--frame-gap) + 5px)}
+.trace:last-child .track:after{margin-right:0}
+.trace .dot{width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px var(--soft)}
+.trace .box{border:1px solid var(--line);background:var(--soft);display:flex;flex-direction:column;padding:clamp(20px,2.1vw,32px);border-radius:var(--radius);height:100%;line-height:1.65;transition:border-color .25s}
+.trace:hover .box{border-color:currentColor}
+.trace .source{display:flex;justify-content:space-between;align-items:center;font:600 16px/1.3 system-ui,sans-serif}
+.trace .source span{font-size:20px}
+.trace .moment{display:block;color:var(--fg);font:600 clamp(20px,1.7vw,26px)/1.45 var(--title);margin:16px 0 10px}
+.trace .utterance{color:var(--dim);font-size:16px;line-height:1.8}
+.chatgpt{color:var(--chat)}.codex{color:var(--code)}
+#threads .resolve{display:flex;gap:22px;align-items:start;border-left:2px solid var(--accent);padding:5px 0 5px 20px;font-size:clamp(16px,1.25vw,20px);line-height:1.85}
+.resolve b{min-width:4em;color:var(--accent)}.resolve p{color:var(--fg);max-width:56em;line-height:inherit}
+.recordTags{display:flex;gap:15px;flex-wrap:wrap;margin:12px 0 4px;font:600 14px/1.4 system-ui,sans-serif}
+.recordTags span:before{content:"";width:7px;height:7px;background:currentColor;display:inline-block;margin-right:6px;border-radius:50%;vertical-align:2px}
+.recordTags .codex:before{border-radius:1px;transform:rotate(45deg)}
+#months .hint{margin-top:8px}
+.mini-chart i+i,.key span+span:before{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--bg) 3px 4px),var(--code)}
+.mini-chart button .columns{border-bottom:1px solid var(--line)}
+.mini-chart button[aria-pressed=true] small{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.mini-chart button[aria-pressed=true]{border-color:transparent}
+.activity .key{margin-top:14px}
+.trend{font-size:clamp(19px,1.85vw,27px);font-weight:600;line-height:1.5;margin-top:32px}
+.activity .key b{font:500 16px/1.4 system-ui,sans-serif;color:var(--dim)}
+.has-chart .activity{padding:0;margin-bottom:14px}
+.dual .panel .eyebrow{line-height:1.5;font-size:12px}
+@media(max-width:740px){
+.dual .hero .copy{width:100%}.dual .hero .label{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:0}.dual #edition{padding-left:0;border:0}
+.dual .hero .cta{gap:8px;padding:10px 15px}
+.dual .hero .secondary{padding:9px 12px;font-size:13px}
+#threads .bundleTop{gap:12px}
+#threads h2{font-size:29px}
+#threads{--frame-gap:10px}
+.switchline button{padding:8px 11px;font-size:13px}
+.trace .track{height:36px}
+.trace .track:after{margin-right:0}
+.trace .box{padding:18px}
+#threads .resolve{display:block;padding-left:16px}
+.resolve b{display:block;margin-bottom:6px}
+.trace .moment{margin:10px 0 8px}
+.bookmark{grid-template-columns:1fr}
+.activity .key b{font-size:14px}
+}
+@media(min-width:741px) and (max-width:1410px){
+ .bookmark:has(.trace:nth-child(4)){grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media(min-width:741px) and (max-width:1050px){
+ .bookmark:has(.trace:nth-child(3)):not(:has(.trace:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+.trace:hover .source{text-decoration:underline;text-underline-offset:4px}
+#threads h2{text-wrap:balance}
+#threads .resolve p{text-wrap:pretty}
+
+.brand{letter-spacing:0;font-family:system-ui,"PingFang SC",sans-serif}.wordmark{font:600 15px/1 Arial,sans-serif;color:var(--dim);letter-spacing:-.03em}
+@media(max-width:1150px){.wordmark{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#cover"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><ellipse cx="16" cy="16" rx="6" ry="14"/><ellipse cx="16" cy="16" rx="6" ry="14" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="6" ry="14" transform="rotate(120 16 16)"/></svg>AI 年度报告</a>
+<nav><a href="#months">逐月</a><a href="#life">日常</a><a href="#projects">项目</a><a href="#questions">追问</a><a href="#portrait">画像</a><a href="#letter">来信</a></nav>
+<div class="tools"><label><select id="theme" aria-label="视觉主题"><option value="signal">深空频谱</option><option value="paper">日落纸刊</option><option value="pop">撞色唱片</option></select></label><button id="pause" aria-label="暂停动效">Ⅱ</button></div>
+</div></header>
+<main class="wrap">
+<section id="cover">
+<div class="hero">
+<div class="art"><canvas width="1440" height="1260" aria-hidden="true"></canvas></div>
+<div class="copy"><div class="label"><span id="edition"></span><span class="tag">虚构示例</span></div>
+<h1></h1><p id="lead"></p>
+<div class="actions"><a class="cta" href="#months">开始回放 <span>↓</span></a><a class="secondary" href="#projects">项目全景　↗</a></div></div>
+</div>
+<div class="rail" id="rail"><strong>月度索引</strong></div></section>
+<section class="chapter" id="months"><div class="eyebrow">01　/　REPLAY</div><h2>这一年，逐月翻开</h2><p class="intro" id="scope"></p><div class="months"></div><div class="grid" id="entries" aria-live="polite"></div></section>
+<section class="chapter" id="life"><div class="eyebrow">02　/　OFF THE CLOCK</div><h2>项目之外</h2><div class="grid"></div></section>
+<section class="chapter" id="projects"><div class="eyebrow">03　/　PROJECT INDEX</div><h2>项目全景</h2><div class="stats"></div><p class="intro">每件事只计入一个主项目。带圆点的月份有记录，点击回看当月，展开项目看各阶段。交付按事件计，不代表项目已完结。</p><div id="matrix"></div></section>
+<section class="chapter" id="questions"><div class="eyebrow">04　/　OPEN QUESTIONS</div><h2>反复出现的问题</h2><div class="grid"></div></section>
+<section class="chapter" id="portrait"><div class="eyebrow">05　/　PORTRAIT</div><h2>记录里看见的你</h2><p class="intro">这些是根据片段做出的推测。点月份可以回看依据，也可以保留不同的理解。</p><div class="grid"></div></section>
+<section class="chapter" id="letter"><div class="eyebrow">06　/　DEAR YOU</div><h2>写给年末的你</h2></section>
+</main><footer class="wrap"><span>AI 年度报告　·　虚构示例</span><a href="#cover">回到封面 ↑</a></footer>
+<script type="application/json" id="story">{"year":2025,"through":12,"title":["\u8fd9\u4e00\u6b21\uff0c","\u6211\u4e3e\u624b\u4e86\u3002"],"lead":"\u4e00\u6708\u7684\u7ec4\u4f1a\uff0c\u8bfb\u5b8c\u5341\u4e8c\u7bc7\u8bba\u6587\u7684\u4f60\u53ea\u8bf4\u4e86\u53e5\u300c\u8fd8\u5728\u770b\u300d\u3002\u4e09\u6708\uff0c\u8bb2\u5230\u7b2c\u4e8c\u4e2a\u516c\u5f0f\u65f6\uff0c\u4f60\u4e3e\u8d77\u624b\u8bf4\uff0c\u7b49\u4e00\u4e0b\uff0c\u8fd9\u91cc\u6211\u6ca1\u61c2\u3002","scope":"\u865a\u6784\u793a\u4f8b\u3002\u4e24\u8fb9\u7cbe\u9009\u7684 59 \u6761\u6d88\u606f\u5408\u5e76\u540e\uff0c\u8bb0\u4e0b\u4e86\u8fd9\u4e9b\u4e8b\u3002\u5168\u5e74 776 \u6b21\u65b0\u4f1a\u8bdd\u662f\u5355\u72ec\u8bbe\u5b9a\u7684\u6a21\u62df\u6570\u636e\u3002","activity":[{"month":1,"ChatGPT":38,"Codex":0},{"month":2,"ChatGPT":31,"Codex":0},{"month":3,"ChatGPT":48,"Codex":0},{"month":4,"ChatGPT":51,"Codex":0},{"month":5,"ChatGPT":44,"Codex":0},{"month":6,"ChatGPT":47,"Codex":29},{"month":7,"ChatGPT":42,"Codex":38},{"month":8,"ChatGPT":55,"Codex":51},{"month":9,"ChatGPT":39,"Codex":24},{"month":10,"ChatGPT":58,"Codex":43},{"month":11,"ChatGPT":49,"Codex":36},{"month":12,"ChatGPT":35,"Codex":18}],"events":[{"id":"E01","month":1,"title":"\u5730\u94c1\u53e3\u6709\u4e24\u6761\u8def","body":"\u4ece\u7ad9\u53e3\u56de\u5b9e\u9a8c\u5ba4\uff0c\u7a7f\u8fc7\u5e7f\u573a\u8981\u516b\u5206\u949f\uff0c\u6cbf\u7740\u68a7\u6850\u6811\u8d70\u8981\u5341\u4e00\u5206\u949f\u3002\u51ac\u5929\u4f60\u5e38\u7a7f\u5e7f\u573a\uff0c\u7ffb\u5230\u53bb\u5e74\u590f\u5929\u7684\u7167\u7247\uff0c\u624d\u53d1\u73b0\u81ea\u5df1\u51e0\u4e4e\u5929\u5929\u90fd\u5728\u7ed5\u8def\u3002\u7814\u4e8c\u7684\u9009\u9898\uff0c\u7ec8\u4e8e\u6709\u4e86\u4e00\u4e2a\u80fd\u753b\u5728\u9910\u5dfe\u7eb8\u4e0a\u7684\u5f00\u5934\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u8ba8\u8bba","prompts":{"ChatGPT":"\u5982\u679c\u8d70\u8fdc\u8def\u7684\u4eba\u672c\u6765\u5c31\u4e0d\u8d76\u65f6\u95f4\uff0c\u6211\u600e\u4e48\u77e5\u9053\u4ed6\u4eec\u662f\u4e3a\u4e86\u6811\u836b\uff1f\u5148\u522b\u66ff\u6211\u8d77\u8bba\u6587\u6807\u9898\u3002"},"sources":["ChatGPT"]},{"id":"E02","month":1,"title":"\u8bfb\u5b8c\u5341\u4e8c\u7bc7\uff0c\u8fd8\u662f\u6ca1\u6562\u5f00\u53e3","body":"\u4f60\u628a\u6587\u732e\u6309\u65b9\u6cd5\u5206\u4e86\u516d\u7c7b\uff0c\u7ec4\u4f1a\u8f6e\u5230\u4f60\u65f6\u5374\u53ea\u8bf4\u4e86\u53e5\u300c\u8fd8\u5728\u770b\u300d\u3002\u6563\u4f1a\u540e\u5728\u6253\u5370\u673a\u65c1\uff0c\u4f60\u5012\u662f\u7ed9\u540c\u5b66\u8bb2\u6e05\u4e86\u90a3\u4e24\u6761\u8def\u3002\u8bb2\u5b8c\u53ea\u7528\u4e86\u56db\u5341\u79d2\u3002","sources":["ChatGPT"]},{"id":"E03","month":1,"title":"\u5f00\u5e74\u7b2c\u4e00\u7b14\u51a4\u6789\u94b1","body":"\u4f60\u548c\u5ba4\u53cb\u5404\u4e70\u4e86\u4e00\u5927\u888b\u571f\u8c46\u3002\u4e24\u4e2a\u4eba\u5bf9\u7740\u53a8\u623f\u5730\u677f\u7b11\u4e86\u534a\u5929\uff0c\u4e00\u8d77\u95ee ChatGPT \u600e\u4e48\u628a\u571f\u8c46\u5403\u5b8c\u3002\u7b2c\u4e09\u5929\uff0c\u8c01\u4e5f\u4e0d\u60f3\u518d\u770b\u89c1\u571f\u8c46\u997c\u4e86\u3002","sources":["ChatGPT"]},{"id":"E04","month":1,"title":"\u6cf3\u955c\u5148\u5230\uff0c\u6cf3\u6c60\u6ca1\u53bb","body":"\u4e70\u4e86\u6cf3\u955c\uff0c\u53c8\u82b1\u4e24\u4e2a\u665a\u4e0a\u5bf9\u6bd4\u6cf3\u6c60\u7684\u6c34\u6df1\u3001\u5f00\u653e\u65f6\u95f4\u548c\u6708\u5361\u3002\u6700\u540e\u9009\u4e2d\u4e00\u5bb6\uff0c\u624d\u53d1\u73b0\u5b83\u5468\u4e00\u95ed\u9986\u3002\u4f60\u53ea\u5728\u5468\u4e00\u665a\u4e0a\u6709\u7a7a\u3002","prompts":{"ChatGPT":"\u6211\u4e0d\u4f1a\u6362\u6c14\uff0c\u4e00\u4e2a\u4eba\u53bb\u6210\u4eba\u521d\u5b66\u73ed\u4f1a\u4e0d\u4f1a\u7279\u522b\u5c34\u5c2c\uff1f"},"sources":["ChatGPT"]},{"id":"E05","month":2,"title":"\u7ed9\u6bcf\u7bc7\u8bba\u6587\u52a0\u4e00\u680f","body":"\u4f60\u56de\u5230\u539f\u6587\uff0c\u53d1\u73b0\u4e00\u4efd AI \u6458\u8981\u628a\u53d7\u8bbf\u8005\u8bf4\u613f\u610f\u8d70\u7684\u8ddd\u79bb\u5199\u6210\u4e86\u5b9e\u9645\u8d70\u8fc7\u7684\u8ddd\u79bb\u3002\u6587\u732e\u8868\u591a\u4e86\u4e00\u680f\u300c\u4ed6\u4eec\u5230\u5e95\u6d4b\u4e86\u4ec0\u4e48\u300d\uff0c\u6709\u4e94\u7bc7\u5f97\u91cd\u65b0\u8bfb\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u590d\u76d8","prompts":{"ChatGPT":"\u5148\u53ea\u770b\u6211\u8d34\u7684\u65b9\u6cd5\u6bb5\u3002\u54ea\u4e9b\u662f\u53c2\u4e0e\u8005\u8bf4\u7684\uff0c\u54ea\u4e9b\u662f\u7814\u7a76\u8005\u89c2\u5bdf\u5230\u7684\uff1f\u627e\u4e0d\u5230\u5c31\u7559\u7a7a\u3002"},"sources":["ChatGPT"]},{"id":"E06","month":2,"title":"\u6709\u4e2a\u51fd\u6570\uff0c\u540d\u5b57\u6bd4\u4ee3\u7801\u957f","body":"\u8bd5\u7740\u628a\u4e09\u4e2a\u540c\u5b66\u5404\u81ea\u8bb0\u5f55\u7684\u65f6\u95f4\u548c\u8def\u6bb5\u7f16\u53f7\u5408\u5e76\u6210\u4e00\u5f20\u8868\u3002\u4e00\u4e2a\u4eba\u5199\u4e86\u300c\u5317\u95e8\u300d\uff0c\u53e6\u4e00\u4e2a\u4eba\u5199\u7684\u662f\u300c\u5317\u95e8\u53e3\u300d\u3002\u4f60\u6700\u540e\u7ed9\u4e24\u4e2a\u8def\u53e3\u5404\u62cd\u4e86\u4e00\u5f20\u7167\uff0c\u5b83\u4eec\u771f\u7684\u4e0d\u662f\u540c\u4e00\u4e2a\u5730\u65b9\u3002","project":"\u5916\u4e1a\u6570\u636e\u5de5\u5177\u7bb1","stage":"\u5c1d\u8bd5","sources":["ChatGPT"]},{"id":"E07","month":2,"title":"\u5bb6\u91cc\u90a3\u53e5\u300c\u6bd5\u4e1a\u540e\u5462\u300d","body":"\u56de\u5bb6\u524d\u8bf7 ChatGPT \u6a21\u62df\u4e86\u4e09\u8f6e\u996d\u684c\u95ee\u7b54\u3002\u771f\u5230\u5403\u996d\u65f6\uff0c\u4f60\u8bf4\u8fd8\u6ca1\u51b3\u5b9a\u8981\u4e0d\u8981\u8bfb\u535a\u3002\u7238\u7238\u628a\u9c7c\u5f80\u4f60\u8fd9\u8fb9\u63a8\u4e86\u63a8\uff0c\u95ee\u4e86\u4e00\u53e5\uff0c\u90a3\u4f60\u73b0\u5728\u505a\u7684\u4e1c\u897f\u80fd\u5728\u624b\u673a\u4e0a\u770b\u5417\uff1f","sources":["ChatGPT"]},{"id":"E08","month":2,"title":"\u521d\u5b66\u73ed\u7684\u5012\u6570\u7b2c\u4e8c\u4e2a","body":"\u628a\u5468\u4e09\u7684\u665a\u996d\u63d0\u524d\uff0c\u53bb\u4e86\u7b2c\u4e00\u8282\u6e38\u6cf3\u8bfe\u3002\u6700\u540e\u4e24\u4e2a\u4eba\u8fd8\u6276\u7740\u6c60\u8fb9\u65f6\uff0c\u65c1\u8fb9\u7684\u4eba\u95ee\u4f60\u4e0b\u5468\u8fd8\u6765\u5417\u3002\u4f60\u4eec\u7ea6\u597d\u4e86\u3002","sources":["ChatGPT"]},{"id":"E09","month":3,"title":"\u7b2c\u4e00\u7248\u95ee\u5377\uff0c\u88ab\u540c\u5b66\u53cd\u95ee\u4e86","body":"\u4f60\u8bf7\u516d\u4e2a\u540c\u5b66\u8bd5\u586b\u95ee\u5377\u3002\u6709\u4eba\u95ee\u300c\u5982\u679c\u90a3\u6761\u8def\u6709\u6211\u7231\u5403\u7684\u5305\u5b50\u5462\uff1f\u300d\u4f60\u5728\u95ee\u5377\u91cc\u8865\u4e0a\u4e86\u4e2d\u9014\u529e\u4e8b\u548c\u4e70\u996d\u7684\u9009\u9879\uff0c\u53c8\u628a\u300c\u4f60\u559c\u6b22\u9634\u51c9\u5417\u300d\u5220\u4e86\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u5c1d\u8bd5","prompts":{"ChatGPT":"\u4f60\u626e\u6f14\u4e00\u4e2a\u8d76\u7740\u8fdb\u6559\u5ba4\u7684\u4eba\uff0c\u6311\u51fa\u8fd9\u4efd\u95ee\u5377\u91cc\u6700\u60f3\u968f\u624b\u4e71\u9009\u7684\u4e09\u9053\u9898\u3002"},"sources":["ChatGPT"]},{"id":"E10","month":3,"title":"\u9910\u684c\u4e0a\u7684\u767d\u677f","body":"\u5408\u79df\u5c4b\u8d34\u8d77\u4e86\u4e00\u5757\u767d\u677f\uff0c\u5de6\u8fb9\u5199\u8c01\u505a\u996d\uff0c\u53f3\u8fb9\u5199\u7f3a\u4ec0\u4e48\u3002\u4f60\u60f3\u628a\u5b83\u505a\u6210\u5c0f\u7a0b\u5e8f\uff0c\u5ba4\u53cb\u53ea\u6709\u4e00\u4e2a\u8981\u6c42\uff0c\u4e34\u65f6\u52a0\u73ed\u65f6\u522b\u8ba9\u53e6\u5916\u4e24\u4e2a\u4eba\u767d\u7b49\u3002","project":"\u4eca\u665a\u8c01\u505a\u996d","stage":"\u8ba8\u8bba","sources":["ChatGPT"]},{"id":"E11","month":3,"title":"\u7b2c\u4e00\u6b21\u5f53\u9762\u8bf4\u6ca1\u542c\u61c2","body":"\u8bfb\u4e66\u4f1a\u524d\uff0c\u4f60\u8ba9 ChatGPT \u88c5\u6210\u540c\u5b66\u8ffd\u95ee\u6a21\u578b\u5047\u8bbe\u3002\u4f1a\u4e0a\u8fd8\u662f\u5361\u5728\u7b2c\u4e8c\u4e2a\u516c\u5f0f\u3002\u4f60\u4e3e\u624b\u540e\uff0c\u4e3b\u8bb2\u4eba\u56de\u53bb\u7ffb\u4e86\u4e24\u9875\uff0c\u8bf4\u8fd9\u91cc\u81ea\u5df1\u4e5f\u8df3\u4e86\u4e00\u6b65\u3002","sources":["ChatGPT"]},{"id":"E12","month":3,"title":"\u4e00\u53e3\u6c14\u6e38\u4e86\u5341\u4e8c\u7c73","body":"\u8d77\u521d\u7ed9\u81ea\u5df1\u5b9a\u7684\u662f\u4e00\u4e2a\u6765\u56de\u3002\u6559\u7ec3\u8ba9\u4f60\u5148\u6570\u80fd\u8fde\u7eed\u6362\u51e0\u6b21\u6c14\u3002\u90a3\u5929\u6e38\u5230\u7b2c\u4e09\u6b21\uff0c\u62ac\u5934\u624d\u53d1\u73b0\uff0c\u719f\u6089\u7684\u6c60\u8fb9\u5df2\u7ecf\u79bb\u4f60\u633a\u8fdc\u3002","sources":["ChatGPT"]},{"id":"E13","month":4,"title":"\u5348\u540e\u7684\u6811\u836b\u4f1a\u8fc7\u9a6c\u8def","body":"\u4f60\u4e0a\u5348\u6cbf\u7740\u4e00\u6761\u8def\u62cd\u5b8c\u7167\uff0c\u4e0b\u5348\u56de\u53bb\u53d6\u843d\u4e0b\u7684\u6c34\u676f\uff0c\u6811\u836b\u5168\u8dd1\u5230\u8857\u5bf9\u9762\u53bb\u4e86\u3002\u4f60\u548c\u642d\u6863\u91cd\u65b0\u6392\u73ed\uff0c\u540c\u4e00\u8def\u6bb5\u5206\u65e9\u3001\u4e2d\u3001\u665a\u8bb0\u5f55\uff0c\u65e7\u7167\u7247\u4fdd\u7559\u62cd\u6444\u65f6\u95f4\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u5c1d\u8bd5","sources":["ChatGPT"]},{"id":"E14","month":4,"title":"\u4e22\u6389\u7684\u4e03\u884c","body":"\u5408\u8868\u811a\u672c\u8dd1\u5b8c\u6ca1\u6709\u62a5\u9519\uff0c\u4f46\u603b\u6570\u5c11\u4e86\u4e03\u884c\u3002\u539f\u6765\u7f3a\u5931\u8def\u6bb5\u7f16\u53f7\u7684\u8bb0\u5f55\u88ab\u76f4\u63a5\u8df3\u8fc7\u3002\u4f60\u5355\u72ec\u5bfc\u51fa\u4e00\u5f20\u5f85\u6838\u5bf9\u8868\uff0c\u628a\u4e03\u884c\u4ea4\u8fd8\u7ed9\u8bb0\u5f55\u4eba\u3002","project":"\u5916\u4e1a\u6570\u636e\u5de5\u5177\u7bb1","stage":"\u5c1d\u8bd5","prompts":{"ChatGPT":"\u6211\u6bcf\u6b21\u90fd\u8981\u62ff\u8ba1\u7b97\u5668\u5bf9\u4e00\u904d\u603b\u6570\u3002\u8fd9\u4ef6\u4e8b\u80fd\u4e0d\u80fd\u8ba9\u7a0b\u5e8f\u81ea\u5df1\u8bc1\u660e\uff1f"},"sources":["ChatGPT"]},{"id":"E15","month":4,"title":"\u628a\u9053\u6b49\u4fe1\u5220\u5230\u4e24\u53e5\u8bdd","body":"\u56e0\u4e3a\u4e34\u65f6\u52a0\u4e86\u4e00\u8f6e\u5916\u4e1a\uff0c\u4f60\u7b2c\u4e8c\u6b21\u53d6\u6d88\u4e86\u548c\u670b\u53cb\u7684\u7535\u5f71\u3002\u8ba9 ChatGPT \u5199\u7684\u957f\u6d88\u606f\u8bfb\u8d77\u6765\u592a\u50cf\u8bf7\u5047\u6761\u3002\u6700\u540e\u4f60\u81ea\u5df1\u53d1\u4e86\u4e24\u53e5\u9053\u6b49\uff0c\u4e70\u597d\u5468\u4e94\u7684\u7968\u518d\u95ee\u5bf9\u65b9\u6709\u6ca1\u6709\u7a7a\u3002","sources":["ChatGPT"]},{"id":"E16","month":4,"title":"\u4e00\u4ef6\u6ca1\u5199\u8fdb\u5468\u62a5\u7684\u4e8b","body":"\u8ddf\u7740\u5ba4\u53cb\u53bb\u542c\u5c0f\u573a\u5730\u7684\u73b0\u573a\u6f14\u51fa\uff0c\u624b\u673a\u5728\u5bc4\u5b58\u67dc\u91cc\u653e\u4e86\u4e24\u4e2a\u5c0f\u65f6\u3002\u8d70\u51fa\u6765\u624d\u53d1\u73b0\uff0c\u4f60\u5df2\u7ecf\u5f88\u4e45\u6ca1\u6709\u5b8c\u6574\u542c\u5b8c\u4e00\u5f20\u4e13\u8f91\u4e86\u3002","sources":["ChatGPT"]},{"id":"E17","month":5,"title":"\u4e8c\u5341\u56db\u5f20\u8bd5\u8d70\u8bb0\u5f55","body":"\u4e24\u6761\u5907\u9009\u8def\u7ebf\u91cc\uff0c\u7ed5\u8def\u7684\u90a3\u6761\u6070\u597d\u5c11\u7b49\u4e00\u4e2a\u7ea2\u706f\u3002\u4f60\u628a\u539f\u672c\u8981\u5728\u7ec4\u4f1a\u4e0a\u5c55\u793a\u7684\u504f\u597d\u6bd4\u4f8b\u64a4\u4e0b\u6765\uff0c\u6362\u6210\u4e00\u5f20\u8def\u53e3\u7167\u7247\u3002\u90a3\u6b21\u8ba8\u8bba\u7684\u7ed3\u679c\u662f\u8865\u8bb0\u7b49\u5f85\u65f6\u95f4\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u590d\u76d8","prompts":{"ChatGPT":"\u5982\u679c\u4f60\u662f\u5ba1\u7a3f\u4eba\uff0c\u8fd9\u5f20\u56fe\u4e0a\u54ea\u4e00\u53e5\u6700\u50cf\u5728\u5077\u6362\u6982\u5ff5\uff1f"},"sources":["ChatGPT"]},{"id":"E18","month":5,"title":"\u628a\u665a\u996d\u753b\u6210\u4e09\u4e2a\u6309\u94ae","body":"\u4e0d\u767b\u5f55\u3001\u4e0d\u6253\u5206\u3002\u4eca\u665a\u5728\u5bb6\u5403\u3001\u5e26\u996d\u56de\u6765\u3001\u4e34\u65f6\u6709\u4e8b\u3002\u4f60\u753b\u4e86\u4e00\u5f20\u624b\u673a\u8349\u56fe\uff0c\u624d\u77e5\u9053\u5ba4\u53cb\u6700\u60f3\u770b\u5230\u7684\u662f\u4e00\u884c\u5b57\uff0c\u4eca\u5929\u8981\u716e\u51e0\u676f\u7c73\u3002","project":"\u4eca\u665a\u8c01\u505a\u996d","stage":"\u5c1d\u8bd5","sources":["ChatGPT"]},{"id":"E19","month":5,"title":"\u4e00\u4efd\u82f1\u8bed\u6458\u8981\uff0c\u6539\u56de\u4e86\u4e94\u4e2a\u77ed\u53e5","body":"\u8bf7 ChatGPT \u6da6\u8272\u540e\uff0c\u4f60\u8bfb\u5230\u7b2c\u4e09\u884c\u5c31\u5f97\u6362\u6c14\u3002\u56de\u5934\u628a\u957f\u53e5\u62c6\u5f00\uff0c\u7167\u7740\u5f55\u97f3\u53c8\u5ff5\u4e86\u4e00\u904d\u3002\u7b2c\u4e00\u6b21\u89c9\u5f97\u82f1\u6587\u62a5\u544a\u542c\u8d77\u6765\u6709\u70b9\u50cf\u81ea\u5df1\u3002","sources":["ChatGPT"]},{"id":"E20","month":5,"title":"\u505c\u4e86\u4e09\u5468\uff0c\u53c8\u56de\u5230\u6d45\u6c34\u533a","body":"\u5916\u4e1a\u6324\u6389\u4e86\u4e09\u6b21\u8bfe\u3002\u4f60\u4ee5\u4e3a\u4f1a\u88ab\u95ee\u600e\u4e48\u53c8\u6ca1\u6765\uff0c\u6cf3\u53cb\u89c1\u9762\u53ea\u8bf4\uff0c\u4eca\u5929\u8fd9\u6761\u6cf3\u9053\u6ca1\u4eba\u3002\u90a3\u665a\u4f60\u6e38\u5f97\u5f88\u6162\uff0c\u5230\u70b9\u5c31\u56de\u5bb6\u4e86\u3002","sources":["ChatGPT"]},{"id":"E21","month":6,"title":"\u5148\u8ba9\u4e03\u884c\u6570\u636e\u6d88\u5931\u4e00\u6b21","body":"\u7b2c\u4e00\u6b21\u628a\u5408\u8868\u811a\u672c\u4ea4\u7ed9 Codex\uff0c\u4f60\u8ba9\u5b83\u7528\u51e0\u884c\u5047\u6570\u636e\u590d\u73b0\u56db\u6708\u7684\u95ee\u9898\u3002\u540e\u6765\u4f60\u4eec\u628a\u8f93\u5165\u603b\u6570\u7b49\u4e8e\u901a\u8fc7\u6570\u52a0\u5f85\u6838\u5bf9\u6570\u5199\u8fdb\u6d4b\u8bd5\u3002\u4f60\u6545\u610f\u6f0f\u5199\u4e00\u6761\u8f93\u51fa\uff0c\u786e\u8ba4\u6d4b\u8bd5\u771f\u7684\u4f1a\u5931\u8d25\u3002","project":"\u5916\u4e1a\u6570\u636e\u5de5\u5177\u7bb1","stage":"\u5c1d\u8bd5","prompts":{"Codex":"\u5148\u522b\u91cd\u6784\u3002\u9020\u4e00\u4efd\u6709\u7a7a\u7f16\u53f7\u548c\u91cd\u590d\u7f16\u53f7\u7684\u6837\u4f8b\uff0c\u8ba9\u65e7\u4ee3\u7801\u628a\u884c\u5f04\u4e22\u3002\u6211\u8981\u5148\u770b\u5230\u5931\u8d25\u3002"},"sources":["Codex"]},{"id":"E22","month":6,"title":"\u4e24\u6761\u76f8\u53cd\u7684\u7ed3\u8bba","body":"\u540c\u4e00\u6279\u8bd5\u8d70\u8bb0\u5f55\uff0c\u6309\u884c\u7a0b\u7edf\u8ba1\u548c\u5148\u6309\u4eba\u53d6\u5e73\u5747\uff0c\u65b9\u5411\u5c45\u7136\u76f8\u53cd\u3002\u4f60\u8bf7 ChatGPT \u5e2e\u4f60\u628a\u4e24\u4e2a\u95ee\u9898\u7528\u767d\u8bdd\u5199\u6e05\u695a\uff0c\u53c8\u8ba9 Codex \u5217\u51fa\u6bcf\u4eba\u8d21\u732e\u4e86\u51e0\u6b21\u884c\u7a0b\u3002\u8dd1\u5f97\u6700\u52e4\u7684\u90a3\u4f4d\u540c\u5b66\uff0c\u4e00\u4e2a\u4eba\u8bb0\u4e86\u4e5d\u6b21\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u590d\u76d8","prompts":{"ChatGPT":"\u6211\u60f3\u8bf4\u7684\u662f\u4e00\u6b21\u51fa\u884c\u600e\u4e48\u9009\uff0c\u8fd8\u662f\u4e00\u4e2a\u4eba\u901a\u5e38\u600e\u4e48\u9009\uff1f\u8fd9\u4e24\u53e5\u8bdd\u5dee\u5728\u54ea\u91cc\uff1f","Codex":"\u7ed9\u6211\u4e00\u5f20\u6309\u53c2\u4e0e\u8005\u6c47\u603b\u7684\u5c0f\u8868\uff0c\u4fdd\u7559\u539f\u59cb\u884c\u53f7\u3002\u4e24\u4e2a\u7b97\u6cd5\u90fd\u7559\u7740\uff0c\u4e0d\u8981\u9009\u7ed3\u679c\u597d\u770b\u7684\u90a3\u4e2a\u3002"},"sources":["ChatGPT","Codex"]},{"id":"E23","month":6,"title":"\u53a8\u623f\u91cc\u7b2c\u4e00\u6b21\u6709\u4eba\u62a5 bug","body":"\u665a\u996d\u7f51\u9875\u5728\u4f60\u624b\u673a\u4e0a\u80fd\u7528\uff0c\u5ba4\u53cb\u7528\u65e7\u624b\u673a\u70b9\u7b2c\u4e8c\u4e0b\u5c31\u591a\u7b97\u4e86\u4e00\u4e2a\u4eba\u3002\u4f60\u628a\u64cd\u4f5c\u6539\u4e3a\u66f4\u65b0\u5404\u81ea\u7684\u9009\u62e9\uff0c\u62ff\u4e09\u90e8\u624b\u673a\u5728\u9910\u684c\u8fb9\u8bd5\u4e86\u5341\u5206\u949f\u3002","project":"\u4eca\u665a\u8c01\u505a\u996d","stage":"\u5c1d\u8bd5","prompts":{"Codex":"\u540c\u4e00\u4eba\u8fde\u70b9\u4e24\u6b21\u5e94\u8be5\u8fd8\u662f\u4e00\u4efd\u996d\u3002\u5148\u5e2e\u6211\u5199\u4e00\u4e2a\u4f1a\u5931\u8d25\u7684\u7528\u4f8b\u3002"},"sources":["ChatGPT","Codex"]},{"id":"E24","month":6,"title":"\u5728\u98df\u5802\u8bf4\u51fa\u81ea\u5df1\u7684\u6761\u4ef6","body":"\u4e00\u4f4d\u540c\u5b66\u9080\u4f60\u63a5\u624b\u53e6\u4e00\u4e2a\u9879\u76ee\u7684\u53ef\u89c6\u5316\u3002\u4f60\u5bf9\u7740 ChatGPT \u7ec3\u4e60\u4e86\u600e\u4e48\u62d2\u7edd\uff0c\u6700\u540e\u5f53\u9762\u7b54\u5e94\u5e2e\u5fd9\u770b\u4e00\u5f20\u56fe\uff0c\u7ea6\u597d\u5468\u4e94\u7ed3\u675f\uff0c\u4e0d\u63a5\u540e\u7eed\u7ef4\u62a4\u3002","sources":["ChatGPT"]},{"id":"E25","month":7,"title":"\u6700\u70ed\u7684\u90a3\u5929\uff0c\u5c11\u4e86\u4e00\u4e2a\u70b9","body":"\u4e0b\u5348\u8d1f\u8d23\u897f\u95e8\u7684\u540c\u5b66\u4e34\u65f6\u56de\u53bb\u4f11\u606f\u3002\u4f60\u5728\u91c7\u6837\u8868\u91cc\u663e\u5f0f\u6807\u8bb0\u4e86\u8fd9\u6bb5\u7a7a\u767d\uff0c\u540e\u6765\u53c8\u53d1\u73b0\uff0c\u4eba\u5c11\u7684\u65f6\u6bb5\u4e5f\u66f4\u5bb9\u6613\u6ca1\u4eba\u8bb0\u5f55\u3002\u7f3a\u53e3\u672c\u8eab\u6210\u4e86\u8bba\u6587\u9650\u5236\u7684\u4e00\u90e8\u5206\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u5c1d\u8bd5","sources":["ChatGPT"]},{"id":"E26","month":7,"title":"\u7b2c\u4e00\u4efd\u522b\u4eba\u80fd\u8dd1\u7684\u7248\u672c","body":"\u4f60\u628a\u6837\u4f8b\u3001\u68c0\u67e5\u811a\u672c\u548c\u4e00\u9875\u8bf4\u660e\u53d1\u5230\u7ec4\u91cc\u3002\u642d\u6863\u7b2c\u4e00\u6b21\u5728\u81ea\u5df1\u7684\u7535\u8111\u4e0a\u8dd1\u901a\uff0c\u53d1\u73b0\u4e24\u4efd\u91cd\u590d\u5bfc\u51fa\u7684\u8868\u3002\u5f53\u5929\uff0c\u4f60\u628a\u8fd9\u6761\u53cd\u9988\u5199\u8fdb\u4e86\u7248\u672c\u8bf4\u660e\u3002","project":"\u5916\u4e1a\u6570\u636e\u5de5\u5177\u7bb1","stage":"\u4ea4\u4ed8","prompts":{"Codex":"\u5047\u8bbe\u65b0\u540c\u5b66\u4ece\u6765\u6ca1\u89c1\u8fc7\u6211\u7684\u76ee\u5f55\u3002\u7528\u4e00\u4e2a\u7a7a\u6587\u4ef6\u5939\u8dd1\u6837\u4f8b\uff0c\u544a\u8bc9\u6211\u7b2c\u4e00\u5904\u4f1a\u5361\u5728\u54ea\u91cc\u3002"},"sources":["Codex"]},{"id":"E27","month":7,"title":"\u4e00\u9505\u7c73\u996d\uff0c\u4e09\u90e8\u624b\u673a","body":"\u665a\u996d\u9875\u6b63\u5f0f\u5728\u5408\u79df\u5c4b\u7528\u8d77\u6765\u3002\u7b2c\u4e00\u5468\u5927\u5bb6\u586b\u4e86\u4e94\u5929\uff0c\u7b2c\u516d\u5929\u662f\u56e0\u4e3a\u505c\u7535\uff0c\u7b2c\u4e03\u5929\u662f\u56e0\u4e3a\u4e09\u4e2a\u4eba\u4e00\u8d77\u51fa\u53bb\u5403\u4e86\u3002","project":"\u4eca\u665a\u8c01\u505a\u996d","stage":"\u4ea4\u4ed8","sources":["Codex"]},{"id":"E28","month":7,"title":"\u7b2c\u4e00\u6b21\u6e38\u5b8c\u4e8c\u5341\u4e94\u7c73","body":"\u89e6\u58c1\u540e\u4f60\u6ca1\u770b\u8868\uff0c\u5148\u627e\u9694\u58c1\u6cf3\u9053\u90a3\u4e2a\u4eba\u3002\u5bf9\u65b9\u8fd8\u5728\u6e38\u3002\u4f60\u5728\u6c60\u8fb9\u7b49\u4e86\u4e00\u4f1a\u513f\uff0c\u5c31\u4e3a\u4e86\u628a\u8fd9\u4ef6\u4e8b\u5f53\u9762\u8bf4\u7ed9\u4ed6\u542c\u3002","sources":["ChatGPT"]},{"id":"E29","month":8,"title":"\u628a\u6700\u597d\u770b\u7684\u4e00\u5f20\u56fe\u64a4\u4e0b\u6765","body":"\u521d\u7a3f\u91cc\u6811\u836b\u6700\u5bc6\u7684\u8def\u6bb5\u7ed5\u884c\u6700\u591a\u3002\u4e00\u6b21\u590d\u67e5\u53d1\u73b0\uff0c\u5176\u4e2d\u4e24\u6bb5\u6b63\u597d\u7d27\u6328\u7740\u98df\u5802\u3002\u628a\u8fd9\u4e24\u6bb5\u5355\u5217\u540e\uff0c\u5269\u4e0b\u7684\u5dee\u5f02\u5c0f\u4e86\u5f88\u591a\u3002\u4f60\u628a\u4e24\u5f20\u56fe\u5e76\u6392\u5e26\u8fdb\u7ec4\u4f1a\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u590d\u76d8","prompts":{"ChatGPT":"\u6211\u820d\u4e0d\u5f97\u5220\u8fd9\u5f20\u56fe\u3002\u4f60\u5148\u522b\u5b89\u6170\u6211\uff0c\u5e2e\u6211\u5217\u51fa\u4fdd\u7559\u5b83\u65f6\u5fc5\u987b\u4e00\u8d77\u8bf4\u7684\u4e09\u4ef6\u4e8b\u3002"},"sources":["ChatGPT"]},{"id":"E30","month":8,"title":"\u91cd\u5199\u4e00\u534a\uff0c\u9000\u4e86\u56de\u6765","body":"\u4e00\u6b21\u5927\u6539\u52a8\u628a\u51e0\u5341\u884c\u811a\u672c\u62c6\u6210\u597d\u51e0\u4e2a\u5c42\u6b21\u3002\u4f60\u76ef\u7740\u5dee\u5f02\u770b\u4e86\u5f88\u4e45\uff0c\u53d1\u73b0\u81ea\u5df1\u6ca1\u6cd5\u89e3\u91ca\u4e00\u884c\u8bb0\u5f55\u6700\u7ec8\u53bb\u4e86\u54ea\u513f\u3002\u4e8e\u662f\u53ea\u4fdd\u7559\u9519\u8bef\u63d0\u793a\u548c\u4e24\u6761\u6d4b\u8bd5\u3002","project":"\u5916\u4e1a\u6570\u636e\u5de5\u5177\u7bb1","stage":"\u590d\u76d8","prompts":{"Codex":"\u5148\u505c\u3002\u6cbf\u7740\u4e00\u6761\u574f\u6570\u636e\u8d70\u4e00\u904d\uff0c\u7ed9\u6211\u770b\u5b83\u4ece\u8bfb\u8fdb\u6765\u5230\u5199\u51fa\u53bb\u7ecf\u8fc7\u4e86\u54ea\u4e9b\u51fd\u6570\u3002"},"sources":["Codex"]},{"id":"E31","month":8,"title":"\u6536\u85cf\u5939\u91cc\u6709\u4e09\u79cd\u4eba\u751f","body":"\u8bfb\u535a\u3001\u53bb\u505a\u6570\u636e\u4ea7\u54c1\u3001\u627e\u5de5\u7a0b\u5c97\u4f4d\u3002\u4f60\u8ba9 ChatGPT \u6bd4\u8f83\u4e09\u6761\u8def\uff0c\u8868\u683c\u8d8a\u505a\u8d8a\u957f\u3002\u540e\u6765\u5220\u6389\u85aa\u8d44\u9884\u6d4b\uff0c\u6362\u6210\u4e00\u4e2a\u95ee\u9898\uff0c\u5468\u4e8c\u4e0b\u5348\u4e09\u70b9\uff0c\u6211\u60f3\u5728\u505a\u4ec0\u4e48\uff1f","sources":["ChatGPT"]},{"id":"E32","month":8,"title":"\u5468\u672b\u53bb\u4e86\u65e7\u4e66\u5e02","body":"\u539f\u8ba1\u5212\u5728\u5496\u5561\u9986\u6539\u56fe\u3002\u8def\u8fc7\u65e7\u4e66\u5e02\uff0c\u7ffb\u5230\u4e00\u672c\u6709\u964c\u751f\u4eba\u6279\u6ce8\u7684\u5730\u56fe\u518c\u3002\u4f60\u628a\u5b83\u4e70\u56de\u53bb\uff0c\u665a\u4e0a\u53ea\u770b\u4e86\u6249\u9875\u4e0a\u7684\u8d60\u8a00\u3002","sources":["ChatGPT"]},{"id":"E33","month":9,"title":"\u628a\u4e0d\u786e\u5b9a\u5199\u8fdb\u6458\u8981","body":"\u4f60\u7ed9\u5bfc\u5e08\u53d1\u51fa\u7b2c\u4e00\u4efd\u5b8c\u6574\u7a3f\u3002\u7ed3\u8bba\u7f29\u5230\u8fd9\u6279\u8def\u7ebf\u3001\u8fd9\u51e0\u4e2a\u65f6\u6bb5\u91cc\u7684\u89c2\u5bdf\uff0c\u4e5f\u4ea4\u4ee3\u4e86\u4e24\u4e2a\u8def\u6bb5\u5bf9\u7ed3\u679c\u7684\u5f71\u54cd\u3002\u53d1\u5b8c\u624d\u53d1\u73b0\uff0c\u90ae\u4ef6\u6807\u9898\u8fd8\u5199\u7740\u300c\u521d\u7a3f\u518d\u6539\u4e00\u4e0b\u300d\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u4ea4\u4ed8","sources":["ChatGPT"]},{"id":"E34","month":9,"title":"\u65b0\u751f\u95ee\u4e86\u4e00\u4e2a\u4f60\u7b54\u4e0d\u4e0a\u6765\u7684\u95ee\u9898","body":"\u65b0\u540c\u5b66\u770b\u7740\u5de5\u5177\u7bb1\u91cc\u7684\u603b\u6570\u6821\u9a8c\u95ee\uff0c\u5982\u679c\u91cd\u590d\u4e00\u6761\u540c\u65f6\u53c8\u5c11\u4e00\u6761\u5462\uff1f\u4f60\u62ff\u7eb8\u753b\u4e86\u56db\u884c\u6570\u636e\uff0c\u627f\u8ba4\u8fd9\u4e2a\u68c0\u67e5\u4f1a\u6f0f\u6389\u3002\u4f60\u4eec\u7ea6\u597d\u4e00\u8d77\u505a\u4e00\u8282\u590d\u73b0\u8bfe\u3002","project":"\u7ed9\u65b0\u751f\u7684\u590d\u73b0\u8bfe","stage":"\u8ba8\u8bba","prompts":{"ChatGPT":"\u522b\u8bb2\u4e00\u6574\u5957\u6d4b\u8bd5\u7406\u8bba\u3002\u80fd\u4e0d\u80fd\u53ea\u7528\u56db\u884c\u6570\u636e\uff0c\u8ba9\u5927\u5bb6\u770b\u5230\u603b\u6570\u5bf9\u4e86\u4e5f\u53ef\u80fd\u6709\u9519\uff1f"},"sources":["ChatGPT"]},{"id":"E35","month":9,"title":"\u665a\u996d\u9875\u8f93\u7ed9\u4e86\u7fa4\u804a","body":"\u8fde\u7740\u51e0\u5468\uff0c\u5ba4\u53cb\u5728\u7fa4\u91cc\u8bf4\u8fc7\u4e0d\u56de\u6765\uff0c\u5c31\u5fd8\u4e86\u518d\u70b9\u7f51\u9875\u3002\u4f60\u539f\u672c\u51c6\u5907\u52a0\u63d0\u9192\uff0c\u5403\u996d\u65f6\u95ee\u4e86\u4e00\u5708\uff0c\u6700\u540e\u51b3\u5b9a\u505c\u6389\u7f51\u9875\u3002\u767d\u677f\u7559\u4e0b\u6765\u8bb0\u7f3a\u4ec0\u4e48\u3002","project":"\u4eca\u665a\u8c01\u505a\u996d","stage":"\u590d\u76d8","sources":["ChatGPT"]},{"id":"E36","month":9,"title":"\u4e24\u6b21\u804c\u4e1a\u8bbf\u8c08","body":"\u4f60\u5206\u522b\u7ea6\u4e86\u4e00\u4f4d\u5728\u8bfb\u535a\u58eb\u548c\u4e00\u4f4d\u5de5\u7a0b\u5e08\uff0c\u95ee\u4ed6\u4eec\u4e0a\u5468\u4e8c\u4e0b\u5348\u5177\u4f53\u505a\u4e86\u4ec0\u4e48\u3002\u4e00\u4e2a\u5728\u6539\u56fe\u6ce8\uff0c\u4e00\u4e2a\u5728\u5e2e\u540c\u4e8b\u590d\u73b0\u6545\u969c\u3002\u4e24\u4e2a\u4eba\u90fd\u8bf4\uff0c\u6700\u8d39\u65f6\u95f4\u7684\u5f80\u5f80\u662f\u7b49\u522b\u4eba\u56de\u6d88\u606f\u3002","sources":["ChatGPT"]},{"id":"E37","month":10,"title":"\u7ed9\u6bcf\u4e00\u884c\u627e\u4e00\u4e2a\u53bb\u5904","body":"\u628a\u6765\u6e90\u6587\u4ef6\u548c\u884c\u53f7\u4e00\u8d77\u5e26\u5230\u5904\u7406\u7ed3\u679c\u91cc\uff0c\u53e6\u67e5\u91cd\u590d\u7684\u884c\u7a0b\u7f16\u53f7\u3002\u4f60\u548c\u65b0\u540c\u5b66\u628a\u300c\u5c11\u4e00\u884c\u53c8\u591a\u4e00\u884c\u300d\u505a\u6210\u56de\u5f52\u6d4b\u8bd5\uff0c\u53d1\u51fa\u4e86\u4fee\u8ba2\u7248\u3002","project":"\u5916\u4e1a\u6570\u636e\u5de5\u5177\u7bb1","stage":"\u4ea4\u4ed8","prompts":{"Codex":"\u603b\u6570\u76f8\u7b49\u8fd8\u4e0d\u591f\u3002\u8bf7\u5206\u522b\u9a8c\u8bc1\u6bcf\u6761\u6765\u6e90\u8bb0\u5f55\u90fd\u6709\u53bb\u5411\uff0c\u4ee5\u53ca\u91cd\u590d\u884c\u7a0b\u4e0d\u4f1a\u88ab\u5f53\u6210\u4e24\u6b21\u51fa\u884c\u3002"},"sources":["Codex"]},{"id":"E38","month":10,"title":"\u8bd5\u8bb2\u65f6\uff0c\u6295\u5f71\u4e0a\u53ea\u6709\u62a5\u9519","body":"\u539f\u5b9a\u534a\u5c0f\u65f6\u7684\u6f14\u793a\uff0c\u524d\u5341\u5206\u949f\u90fd\u5361\u5728\u8def\u5f84\u91cc\u6709\u7a7a\u683c\u3002\u4f60\u51c6\u5907\u91cd\u5f55\u4e00\u4e2a\u6d41\u7545\u7248\u672c\uff0c\u65b0\u540c\u5b66\u5374\u95ee\u80fd\u4e0d\u80fd\u5c31\u4ece\u8fd9\u4e2a\u9519\u8bef\u8bb2\u8d77\u3002","project":"\u7ed9\u65b0\u751f\u7684\u590d\u73b0\u8bfe","stage":"\u5c1d\u8bd5","sources":["Codex"]},{"id":"E39","month":10,"title":"\u6ca1\u7b54\u51fa\u6765\u7684\u9762\u8bd5\u9898","body":"\u9762\u8bd5\u5b98\u95ee\u4f60\uff0c\u4e3a\u4ec0\u4e48\u4e0d\u76f4\u63a5\u5728\u8868\u683c\u91cc\u505a\u3002\u4f60\u4ece\u6570\u636e\u89c4\u6a21\u8bb2\u5230\u81ea\u52a8\u5316\uff0c\u7b54\u4e86\u4e09\u5206\u949f\u3002\u56de\u5bb6\u590d\u76d8\u624d\u60f3\u5230\uff0c\u6700\u597d\u7684\u4f8b\u5b50\u5176\u5b9e\u662f\u4e5d\u6708\u90a3\u56db\u884c\u6570\u636e\u3002","prompts":{"ChatGPT":"\u626e\u6f14\u4e00\u4e2a\u4e0d\u5199\u4ee3\u7801\u7684\u9762\u8bd5\u5b98\u3002\u5982\u679c\u6211\u53c8\u5f00\u59cb\u62a5\u6280\u672f\u540d\u8bcd\uff0c\u5c31\u6253\u65ad\u6211\uff0c\u8ffd\u95ee\u8c01\u56e0\u6b64\u5c11\u505a\u4e86\u4ec0\u4e48\u3002"},"sources":["ChatGPT"]},{"id":"E40","month":10,"title":"\u5341\u4e00\u70b9\u4ee5\u540e\u4e0d\u518d\u66ff\u660e\u5929\u6392\u73ed","body":"\u6709\u4e00\u9635\u4f60\u6bcf\u5929\u7761\u524d\u90fd\u8ba9 ChatGPT \u91cd\u6392\u7b2c\u4e8c\u5929\u7684\u65e5\u7a0b\u3002\u5076\u7136\u7ffb\u56de\u53bb\uff0c\u4e09\u5929\u7684\u9996\u8981\u4efb\u52a1\u4e00\u6a21\u4e00\u6837\u3002\u540e\u6765\u4f60\u8bd5\u7740\u53ea\u7559\u4e00\u53e5\u300c\u660e\u65e9\u6253\u5f00\u56fe\u4e8c\u300d\uff0c\u5173\u6389\u5c4f\u5e55\u3002","sources":["ChatGPT"]},{"id":"E41","month":11,"title":"\u4e00\u6761\u610f\u89c1\uff0c\u6539\u4e86\u6574\u6bb5\u8ba8\u8bba","body":"\u5bfc\u5e08\u5728\u9875\u8fb9\u5199\u4e0b\u300c\u4f60\u600e\u4e48\u77e5\u9053\u4ed6\u4eec\u662f\u4e3a\u4e86\u6811\u836b\uff1f\u300d\u8fd9\u51e0\u4e4e\u5c31\u662f\u4f60\u4e00\u6708\u95ee\u8fc7\u7684\u8bdd\u3002\u4f60\u628a\u80fd\u89c2\u5bdf\u5230\u7684\u9009\u62e9\u548c\u9700\u8981\u8bbf\u8c08\u624d\u80fd\u4e86\u89e3\u7684\u52a8\u673a\u5206\u6210\u4e24\u6bb5\uff0c\u8865\u4e86\u4e00\u4efd\u540e\u7eed\u8bbf\u8c08\u63d0\u7eb2\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u5c1d\u8bd5","prompts":{"ChatGPT":"\u53ea\u5708\u51fa\u6211\u628a\u89c2\u5bdf\u5199\u6210\u52a8\u673a\u7684\u53e5\u5b50\u3002\u5148\u4e0d\u8981\u5e2e\u6211\u6539\uff0c\u6211\u81ea\u5df1\u8bd5\u4e00\u904d\u3002"},"sources":["ChatGPT"]},{"id":"E42","month":11,"title":"\u628a\u8bb2\u53f0\u8ba9\u51fa\u53bb\u516b\u5206\u949f","body":"\u590d\u73b0\u8bfe\u5f53\u5929\uff0c\u4f60\u8ba9\u5341\u4e8c\u4f4d\u65b0\u751f\u5148\u8dd1\u6709\u95ee\u9898\u7684\u6837\u4f8b\u3002\u6709\u4eba\u770b\u603b\u884c\u6570\uff0c\u6709\u4eba\u5bf9\u7167\u7f16\u53f7\u3002\u516b\u5206\u949f\u540e\uff0c\u65b0\u540c\u5b66\u4e0a\u6765\u8bb2\u4ed6\u600e\u4e48\u53d1\u73b0\u90a3\u6761\u91cd\u590d\u8bb0\u5f55\u3002\u8bfe\u540e\u4f60\u4eec\u628a\u7ec3\u4e60\u5305\u53d1\u7ed9\u4e86\u5168\u7ec4\u3002","project":"\u7ed9\u65b0\u751f\u7684\u590d\u73b0\u8bfe","stage":"\u4ea4\u4ed8","prompts":{"Codex":"\u628a\u7ec3\u4e60\u548c\u7b54\u6848\u5206\u5f00\u3002\u7ec3\u4e60\u91cc\u53ea\u653e\u56db\u884c\u5047\u8bb0\u5f55\uff0c\u786e\u4fdd\u5927\u5bb6\u80fd\u5728\u672c\u5730\u4ece\u5934\u8dd1\u4e00\u904d\u3002"},"sources":["Codex"]},{"id":"E43","month":11,"title":"\u8fd9\u6b21\u5148\u5199\uff0c\u518d\u8bf7\u5b83\u6311\u9519","body":"\u51c6\u5907\u7b2c\u4e8c\u6b21\u9762\u8bd5\u65f6\uff0c\u4f60\u5173\u6389\u804a\u5929\u7a97\u53e3\uff0c\u5148\u7528\u81ea\u5df1\u7684\u8bdd\u5199\u5b8c\u9879\u76ee\u4ecb\u7ecd\u3002\u8bf7 ChatGPT \u8ffd\u95ee\u4e24\u8f6e\u540e\uff0c\u5220\u6389\u4e86\u5f00\u5934\u90a3\u53e5\u300c\u6211\u70ed\u7231\u7528\u6280\u672f\u89e3\u51b3\u590d\u6742\u95ee\u9898\u300d\u3002\u7b2c\u4e00\u53e5\u6362\u6210\u4e86\u300c\u6709\u4e00\u6b21\uff0c\u6211\u4eec\u5f04\u4e22\u4e86\u4e03\u884c\u6570\u636e\u300d\u3002","sources":["ChatGPT"]},{"id":"E44","month":11,"title":"\u4e00\u4e2a\u4eba\u4e5f\u53bb\u4e86\u6cf3\u6c60","body":"\u6cf3\u53cb\u642c\u5bb6\u4e86\u3002\u7b2c\u4e00\u4e2a\u5468\u4e09\uff0c\u4f60\u5e26\u7740\u5305\u5728\u95e8\u53e3\u7ad9\u4e86\u4e00\u4f1a\u513f\uff0c\u81ea\u5df1\u5237\u5361\u8fdb\u53bb\u3002\u56de\u5bb6\u8def\u4e0a\u6536\u5230\u4e00\u6761\u6d88\u606f\uff0c\u5bf9\u65b9\u8bf4\u65b0\u4f4f\u5904\u9644\u8fd1\u4e5f\u6709\u6cf3\u6c60\u3002","sources":["ChatGPT"]},{"id":"E45","month":12,"title":"\u6295\u7a3f\u56de\u6267\u91cc\u6ca1\u6709\u7b54\u6848","body":"\u4f60\u4ea4\u51fa\u4e86\u8bba\u6587\uff0c\u72b6\u6001\u505c\u5728\u7b49\u5f85\u5ba1\u7a3f\u3002\u6700\u540e\u90a3\u4e00\u7a3f\u91cc\uff0c\u4e00\u6708\u5199\u4e0b\u7684\u95ee\u9898\u4ecd\u7136\u5728\uff0c\u53ea\u662f\u4ece\u6807\u9898\u632a\u5230\u4e86\u8ba8\u8bba\u7684\u672b\u5c3e\u3002\u4f60\u7ed9\u5b83\u7559\u4e86\u4e0b\u4e00\u8f6e\u8bbf\u8c08\u7684\u4f4d\u7f6e\u3002","project":"\u6811\u836b\u4e0e\u6b65\u884c\u9009\u62e9","stage":"\u4ea4\u4ed8","sources":["ChatGPT"]},{"id":"E46","month":12,"title":"\u6700\u540e\u4e00\u4e2a\u9700\u6c42\u662f\u5220\u6389\u5b89\u88c5\u6b65\u9aa4","body":"\u65b0\u751f\u628a\u7ec3\u4e60\u5305\u5e26\u53bb\u53e6\u4e00\u95e8\u8bfe\uff0c\u53d1\u73b0\u53ea\u505a\u7b2c\u4e00\u9898\u5c31\u8981\u88c5\u4e00\u4e32\u7ed8\u56fe\u5e93\u3002\u4f60\u628a\u7b2c\u4e00\u9898\u6539\u6210\u53ea\u7528 Python \u6807\u51c6\u5e93\uff0c\u548c\u4ed6\u4e00\u8d77\u5728\u4e00\u53f0\u7a7a\u73af\u5883\u91cc\u8dd1\u5b8c\u3002","project":"\u7ed9\u65b0\u751f\u7684\u590d\u73b0\u8bfe","stage":"\u590d\u76d8","prompts":{"Codex":"\u5e2e\u6211\u67e5\u7b2c\u4e00\u9898\u7a76\u7adf\u5bfc\u5165\u4e86\u4ec0\u4e48\u3002\u53ea\u6539\u7b2c\u4e00\u9898\uff0c\u540e\u9762\u7684\u7ed8\u56fe\u7ec3\u4e60\u5148\u522b\u52a8\u3002"},"sources":["Codex"]},{"id":"E47","month":12,"title":"\u6682\u65f6\u8fd8\u4e0d\u77e5\u9053\u8981\u4e0d\u8981\u8bfb\u535a","body":"\u4f60\u63a5\u53d7\u4e86\u4e00\u6bb5\u77ed\u671f\u6570\u636e\u5de5\u7a0b\u5b9e\u4e60\uff0c\u51c6\u5907\u5148\u5728\u90a3\u91cc\u8fc7\u51e0\u4e2a\u666e\u901a\u7684\u5468\u4e8c\u3002\u7ed9\u5bfc\u5e08\u7684\u90ae\u4ef6\u91cc\u4fdd\u7559\u4e86\u90a3\u53e5\u300c\u6211\u8fd8\u5728\u8003\u8651\u300d\u3002\u53d1\u51fa\u53bb\u524d\uff0c\u4f60\u6ca1\u6709\u518d\u8bf7\u8c01\u6da6\u8272\u3002","sources":["ChatGPT"]},{"id":"E48","month":12,"title":"\u8fd9\u4e00\u6b21\uff0c\u7238\u7238\u5728\u624b\u673a\u4e0a\u770b\u5230\u4e86","body":"\u56de\u5bb6\u524d\uff0c\u4f60\u628a\u4e24\u6761\u8def\u753b\u5728\u4e00\u5f20\u80fd\u653e\u5927\u7684\u56fe\u4e0a\u53d1\u7ed9\u7238\u7238\u3002\u4ed6\u770b\u4e86\u534a\u5929\uff0c\u95ee\u6811\u4e0b\u90a3\u6761\u8def\u662f\u4e0d\u662f\u7ecf\u8fc7\u4e00\u5bb6\u5356\u5305\u5b50\u7684\u5e97\u3002\u4f60\u7b11\u4e86\uff0c\u4e09\u6708\u90a3\u4f4d\u8bd5\u586b\u95ee\u5377\u7684\u540c\u5b66\u5927\u6982\u4f1a\u5f88\u559c\u6b22\u4ed6\u3002","sources":["ChatGPT"]}],"life_note":"\u6cf3\u955c\u5728\u5305\u91cc\u8eba\u4e86\u4e00\u4e2a\u6708\uff0c\u540e\u6765\u6bcf\u5468\u4e09\u90fd\u80fd\u7528\u4e0a\u3002\u665a\u996d\u7f51\u9875\u53ea\u7528\u4e86\u4e24\u4e2a\u6708\uff0c\u53a8\u623f\u91cc\u7684\u767d\u677f\u5012\u662f\u4e00\u76f4\u6302\u7740\u3002\u4f60\u5f00\u59cb\u4e60\u60ef\u4e00\u79cd\u5f88\u666e\u901a\u7684\u665a\u4e0a\uff0c\u7c73\u5df2\u7ecf\u4e0b\u9505\uff0c\u7fa4\u91cc\u6709\u4eba\u8bf4\u8981\u665a\u70b9\u56de\u6765\uff0c\u4f60\u5728\u7b49\u996d\u719f\u7684\u7a7a\u5f53\u542c\u5b8c\u4e00\u9996\u6b4c\u3002\u8fd9\u4e9b\u4e8b\u5f88\u5c11\u4f1a\u88ab\u5199\u8fdb\u5468\u62a5\u3002","questions":[{"title":"AI \u8ba9\u4f60\u505a\u5f97\u8d8a\u6765\u8d8a\u5feb\uff0c\u600e\u4e48\u77e5\u9053\u81ea\u5df1\u4e5f\u5728\u8fdb\u6b65\uff1f","answer":"\u770b\u4e00\u4e2a\u5f88\u5c0f\u7684\u53d8\u5316\u3002\u56db\u6708\uff0c\u7a0b\u5e8f\u5c11\u4e86\u4e03\u884c\uff0c\u4f60\u9760\u8ba1\u7b97\u5668\u53d1\u73b0\u3002\u516d\u6708\uff0c\u4f60\u80fd\u8ba9\u7a0b\u5e8f\u81ea\u5df1\u62a5\u9519\u3002\u4e5d\u6708\uff0c\u65b0\u751f\u53c8\u63d0\u51fa\u4e86\u4e00\u4e2a\u8fde\u6d4b\u8bd5\u90fd\u80fd\u9a97\u8fc7\u7684\u4f8b\u5b50\u3002\u5341\u6708\uff0c\u4f60\u548c\u4ed6\u4e00\u8d77\u8865\u4e0a\u4e86\u8fd9\u4e2a\u6f0f\u6d1e\u3002\u80fd\u8bf4\u51fa\u4e00\u4e2a\u5de5\u5177\u4f1a\u5728\u4ec0\u4e48\u60c5\u51b5\u4e0b\u51fa\u9519\uff0c\u662f\u4f60\u771f\u6b63\u5b66\u5230\u7684\u4e1c\u897f\u3002\u73b0\u5728\u8fd8\u4e0d\u80fd\u786e\u5b9a\uff0c\u4f60\u80fd\u5426\u72ec\u7acb\u628a\u8fd9\u5957\u529e\u6cd5\u7528\u5230\u53e6\u4e00\u4efd\u6570\u636e\u4e0a\u3002","try":"\u4e0b\u4e00\u6b21\u62ff\u5230\u964c\u751f\u8868\u683c\uff0c\u5148\u4e0d\u7528 AI\u3002\u81ea\u5df1\u5199\u51fa\u4e09\u79cd\u300c\u7ed3\u679c\u770b\u8d77\u6765\u6b63\u5e38\uff0c\u5176\u5b9e\u5df2\u7ecf\u9519\u4e86\u300d\u7684\u60c5\u51b5\uff0c\u518d\u8ba9 Codex \u5c1d\u8bd5\u8865\u51fa\u7b2c\u56db\u79cd\u3002","refs":["E14","E21","E34","E37"]},{"title":"\u603b\u60f3\u518d\u51c6\u5907\u4e00\u4e0b\u7684\u65f6\u5019\uff0c\u4f60\u5728\u7b49\u4ec0\u4e48\uff1f","answer":"\u4e00\u6708\uff0c\u4f60\u5728\u6cf3\u6c60\u5916\u6bd4\u8f83\u6708\u5361\uff0c\u5728\u7ec4\u4f1a\u4e0a\u7b49\u81ea\u5df1\u8bfb\u5f97\u8db3\u591f\u591a\u3002\u5341\u6708\uff0c\u4f60\u8fde\u7eed\u4e09\u665a\u91cd\u6392\u540c\u4e00\u4ef6\u4e8b\u3002\u4e5f\u8bb8\u4f60\u60f3\u63d0\u524d\u77e5\u9053\uff0c\u7b2c\u4e00\u6b21\u505a\u5f97\u4e0d\u597d\u4f1a\u4e0d\u4f1a\u5f88\u96be\u582a\u3002\u5f53\u7136\uff0c\u6709\u4e9b\u51c6\u5907\u786e\u5b9e\u5fc5\u8981\uff0c\u5468\u4e00\u95ed\u9986\u5c31\u5b9e\u5b9e\u5728\u5728\u6321\u8fc7\u4f60\u4e00\u6b21\u3002","try":"\u4e0b\u4e00\u6b21\u518d\u60f3\u52a0\u4e00\u8f6e\u51c6\u5907\uff0c\u5199\u4e0b\u5b83\u80fd\u5e2e\u4f60\u907f\u5f00\u7684\u5177\u4f53\u9519\u8bef\u3002\u5199\u4e0d\u51fa\u6765\uff0c\u5c31\u628a\u6700\u5c0f\u7684\u4e00\u7248\u62ff\u7ed9\u4e00\u4e2a\u4fe1\u4efb\u7684\u4eba\u770b\u3002","refs":["E02","E04","E08","E40"]},{"title":"\u4e3a\u4ec0\u4e48\u540c\u6837\u662f\u5199\u5de5\u5177\uff0c\u6709\u4eba\u613f\u610f\u62ff\u53bb\u4e0a\u8bfe\uff0c\u6709\u4eba\u7528\u4e24\u4e2a\u6708\u5c31\u653e\u5f03\u4e86\uff1f","answer":"\u6570\u636e\u5de5\u5177\u63a5\u8fc7\u4e86\u540c\u5b66\u539f\u672c\u5c31\u5728\u505a\u7684\u6838\u5bf9\u3002\u665a\u996d\u9875\u5374\u8ba9\u5ba4\u53cb\u5728\u7fa4\u91cc\u8bb2\u8fc7\u4e00\u904d\u540e\uff0c\u8fd8\u5f97\u518d\u70b9\u4e00\u6b21\u3002\u4e5f\u53ef\u80fd\u53ea\u662f\u4f5c\u606f\u8d8a\u6765\u8d8a\u4e0d\u540c\uff0c\u4e09\u4e2a\u4eba\u4e00\u8d77\u5403\u996d\u7684\u673a\u4f1a\u53d8\u5c11\u4e86\u3002\u5149\u770b\u7f51\u9875\u8bbf\u95ee\u91cf\uff0c\u5206\u4e0d\u6e05\u8fd9\u4e24\u79cd\u60c5\u51b5\u3002","try":"\u4e0b\u4e00\u4e2a\u5c0f\u5de5\u5177\u52a8\u624b\u524d\uff0c\u5148\u5750\u5230\u4f7f\u7528\u8005\u65c1\u8fb9\u770b\u4e00\u6b21\u3002\u4e0a\u7ebf\u4e00\u5468\u540e\u518d\u95ee\uff0c\u539f\u6765\u7684\u54ea\u4e2a\u6b65\u9aa4\u73b0\u5728\u53ef\u4ee5\u7701\u6389\uff1f","refs":["E26","E27","E35","E46"]},{"title":"\u8fd8\u6ca1\u51b3\u5b9a\u8bfb\u4e0d\u8bfb\u535a\uff0c\u8fd9\u4e00\u5e74\u7b97\u767d\u60f3\u4e86\u5417\uff1f","answer":"\u516b\u6708\u7684\u6bd4\u8f83\u8868\u91cc\u6709\u4e09\u6761\u8def\uff0c\u5374\u6ca1\u6709\u4e00\u5929\u5177\u4f53\u600e\u4e48\u8fc7\u3002\u4e5d\u6708\u4f60\u53bb\u95ee\u4e86\u4e24\u4e2a\u4eba\uff0c\u5341\u4e8c\u6708\u53c8\u7ed9\u81ea\u5df1\u627e\u4e86\u4e00\u6b21\u5b9e\u9645\u4f53\u9a8c\u3002\u4f60\u4ecd\u7136\u4e0d\u77e5\u9053\u54ea\u6761\u8def\u9002\u5408\u81ea\u5df1\uff0c\u4f46\u5df2\u7ecf\u77e5\u9053\u8981\u89c2\u5bdf\u4ec0\u4e48\u3002\u77ed\u671f\u5b9e\u4e60\u53ea\u80fd\u8ba9\u4f60\u770b\u5230\u4e00\u4e2a\u56e2\u961f\u7684\u4e00\u5c0f\u6bb5\u65e5\u5b50\uff0c\u522b\u6025\u7740\u636e\u6b64\u6982\u62ec\u6574\u4e2a\u884c\u4e1a\u3002","try":"\u5b9e\u4e60\u7684\u524d\u4e09\u4e2a\u5468\u4e8c\uff0c\u8bb0\u4e0b\u6700\u613f\u610f\u518d\u505a\u4e24\u5c0f\u65f6\u7684\u4e00\u4ef6\u4e8b\uff0c\u4ee5\u53ca\u6700\u5e0c\u671b\u4ea4\u7ed9\u522b\u4eba\u7684\u4e00\u4ef6\u4e8b\u3002\u56de\u5934\u4e5f\u7ed9\u79d1\u7814\u751f\u6d3b\u586b\u4e00\u904d\u3002","refs":["E07","E31","E36","E47"]}],"portrait":[{"title":"\u4f60\u613f\u610f\u8ba9\u522b\u4eba\u770b\u89c1\u81ea\u5df1\u6539\u4e86\u4e3b\u610f","strength":"\u4f60\u80af\u64a4\u4e0b\u4e00\u5f20\u505a\u4e86\u5f88\u4e45\u7684\u56fe\uff0c\u4e5f\u80af\u5f53\u7740\u65b0\u751f\u7684\u9762\u627f\u8ba4\uff0c\u81ea\u5df1\u5199\u7684\u68c0\u67e5\u4f1a\u6f0f\u9519\u3002\u540e\u6765\u4f60\u8fd8\u628a\u8bb2\u53f0\u8ba9\u7ed9\u4e86\u53d1\u73b0\u95ee\u9898\u7684\u4eba\u3002\u8fd9\u51e0\u6b21\u9009\u62e9\u91cc\uff0c\u4f60\u7ed9\u4e86\u65c1\u4eba\u7ea0\u6b63\u4f60\u7684\u7a7a\u95f4\u3002","cost":"\u8fd9\u79cd\u5766\u8bda\u6709\u65f6\u6765\u5f97\u5f88\u665a\u3002\u4f60\u53ef\u80fd\u613f\u610f\u516c\u5f00\u4fee\u6b63\u540e\u7684\u7b54\u6848\uff0c\u5374\u4e0d\u592a\u613f\u610f\u8ba9\u522b\u4eba\u770b\u5230\u534a\u6210\u54c1\u3002\u4e00\u6708\u7684\u7ec4\u4f1a\u5c31\u662f\u4e00\u4f8b\u3002\u4e0d\u8fc7\uff0c\u4e09\u6708\u4f60\u5df2\u7ecf\u80fd\u5728\u6ca1\u542c\u61c2\u65f6\u4e3e\u624b\u4e86\u3002","try":"\u4e0b\u6b21\u7ec4\u4f1a\u5e26\u53bb\u4e00\u5f20\u8fd8\u62ff\u4e0d\u51c6\u7684\u56fe\uff0c\u63d0\u524d\u8bf4\u6e05\u4f60\u6700\u9700\u8981\u5927\u5bb6\u5e2e\u5fd9\u5224\u65ad\u7684\u5730\u65b9\u3002","refs":["E02","E11","E29","E34","E42"]},{"title":"\u4f60\u5f88\u5728\u610f\u522b\u4eba\u4f1a\u4e0d\u4f1a\u767d\u7b49","strength":"\u4f60\u8bb0\u5f97\u665a\u996d\u8981\u716e\u51e0\u676f\u7c73\uff0c\u6539\u7ea6\u7535\u5f71\u65f6\u4f1a\u5148\u628a\u65b0\u65f6\u95f4\u843d\u5b9e\uff0c\u4e5f\u613f\u610f\u4e3a\u4e00\u4f4d\u65b0\u751f\u91cd\u65b0\u8d70\u4e00\u904d\u5b89\u88c5\u6d41\u7a0b\u3002\u4f60\u8868\u8fbe\u5173\u5fc3\u7684\u65b9\u5f0f\uff0c\u5e38\u5e38\u662f\u63d0\u524d\u66ff\u4eba\u60f3\u5230\u4e00\u4e2a\u9ebb\u70e6\u3002","cost":"\u4f60\u5076\u5c14\u4f1a\u628a\u89e3\u51b3\u9ebb\u70e6\u7684\u529e\u6cd5\u4e5f\u63d0\u524d\u66ff\u4eba\u9009\u597d\u3002\u665a\u996d\u9875\u505a\u4e86\u597d\u51e0\u4e2a\u6708\uff0c\u76f4\u5230\u505c\u7528\u524d\u624d\u95ee\u5927\u5bb6\u8fd8\u613f\u4e0d\u613f\u610f\u518d\u70b9\u4e00\u6b21\u3002\u516d\u6708\u90a3\u6b21\u53ea\u7b54\u5e94\u770b\u4e00\u5f20\u56fe\uff0c\u5012\u8bf4\u660e\u4f60\u6709\u80fd\u529b\u628a\u5e2e\u52a9\u9650\u5b9a\u5728\u5408\u9002\u7684\u8303\u56f4\u91cc\u3002","try":"\u6709\u4eba\u63d0\u8d77\u9ebb\u70e6\u65f6\uff0c\u5148\u95ee\u5bf9\u65b9\u60f3\u4e00\u8d77\u60f3\u529e\u6cd5\uff0c\u8fd8\u662f\u53ea\u60f3\u628a\u4eca\u5929\u8fd9\u4ef6\u4e8b\u8bb2\u5b8c\u3002","refs":["E15","E18","E24","E35","E46"]},{"title":"\u4f60\u6bd4\u81ea\u5df1\u4ee5\u4e3a\u7684\u66f4\u559c\u6b22\u6709\u4eba\u5728\u573a","strength":"\u6e38\u5b8c\u4e8c\u5341\u4e94\u7c73\uff0c\u7b2c\u4e00\u4ef6\u4e8b\u662f\u627e\u9694\u58c1\u6cf3\u9053\u7684\u4eba\u3002\u8bf4\u8d77\u9009\u9898\uff0c\u5728\u6253\u5370\u673a\u65c1\u5bf9\u7740\u4e00\u4e2a\u540c\u5b66\uff0c\u4f60\u6bd4\u5728\u4f1a\u8bae\u5ba4\u91cc\u653e\u677e\u5f97\u591a\u3002\u6709\u4eba\u53ef\u4ee5\u4e00\u8d77\u89c1\u8bc1\u4e00\u4ef6\u5c0f\u4e8b\uff0c\u4f3c\u4e4e\u80fd\u8ba9\u4f60\u8d70\u5f97\u66f4\u4e45\u3002","cost":"\u5982\u679c\u6bcf\u6b21\u51fa\u53d1\u90fd\u8981\u7b49\u5230\u6709\u4eba\u540c\u884c\uff0c\u8ba1\u5212\u5c31\u5bb9\u6613\u8ddf\u7740\u522b\u4eba\u7684\u65f6\u95f4\u8868\u8d70\u3002\u8fd9\u4e2a\u731c\u60f3\u7684\u8bc1\u636e\u8fd8\u5f88\u8584\u3002\u5341\u4e00\u6708\uff0c\u4f60\u5df2\u7ecf\u72ec\u81ea\u8fdb\u8fc7\u4e00\u6b21\u6cf3\u6c60\u3002","try":"\u7ed9\u4e00\u4e2a\u4eba\u4e5f\u4f1a\u53bb\u505a\u7684\u4e8b\u7559\u4e2a\u56fa\u5b9a\u65f6\u95f4\u3002\u505a\u5b8c\u4e4b\u540e\uff0c\u518d\u6311\u4e00\u4e2a\u613f\u610f\u542c\u7684\u4eba\u5206\u4eab\u3002","refs":["E02","E08","E28","E44"]}],"letter":["\u8fd8\u8bb0\u5f97\u4e00\u6708\u4e70\u7684\u90a3\u526f\u6cf3\u955c\u5417\uff1f\u5b83\u5728\u5305\u91cc\u8eba\u4e86\u5feb\u4e00\u4e2a\u6708\u3002\u5230\u4e03\u6708\uff0c\u4f60\u7b2c\u4e00\u6b21\u6e38\u5b8c\u4e86\u4e8c\u5341\u4e94\u7c73\u3002","\u8fd9\u4ef6\u4e8b\u6211\u6700\u559c\u6b22\u7684\u90e8\u5206\uff0c\u53d1\u751f\u5728\u4f60\u6478\u5230\u6c60\u58c1\u4ee5\u540e\u3002\u4f60\u6ca1\u770b\u8868\uff0c\u5148\u53bb\u627e\u9694\u58c1\u6cf3\u9053\u7684\u670b\u53cb\u3002\u90a3\u4e2a\u4eba\u8fd8\u5728\u6e38\uff0c\u4f60\u5c31\u9760\u5728\u6c60\u8fb9\u7b49\u3002","\u8fd9\u4e00\u5e74\uff0c\u4f60\u4ea4\u4e86\u8bba\u6587\uff0c\u7ed9\u65b0\u751f\u4e0a\u4e86\u8bfe\uff0c\u8fd8\u505a\u8fc7\u4e00\u4e2a\u53ea\u7528\u4e86\u4e24\u4e2a\u6708\u7684\u665a\u996d\u7f51\u9875\u3002\u771f\u8981\u5199\u8fdb\u7b80\u5386\uff0c\u4f30\u8ba1\u4f60\u4f1a\u628a\u6700\u540e\u4e00\u4ef6\u5212\u6389\u3002\u53ef\u6211\u4e00\u60f3\u5230\u4e09\u4e2a\u4eba\u56f4\u7740\u4e00\u9505\u996d\uff0c\u7528\u4e09\u90e8\u624b\u673a\u6d4b\u4e00\u4e2a\u6309\u94ae\uff0c\u5c31\u89c9\u5f97\u5b83\u503c\u5f97\u5355\u72ec\u7559\u4e00\u9875\u3002","\u5341\u4e00\u6708\uff0c\u6cf3\u53cb\u642c\u8d70\u4e86\u3002\u4f60\u4e00\u4e2a\u4eba\u5728\u95e8\u53e3\u7ad9\u4e86\u4e00\u4f1a\u513f\uff0c\u8fd8\u662f\u5237\u5361\u8fdb\u53bb\u4e86\u3002","\u5982\u679c\u660e\u5e74\u8fd9\u4e2a\u65f6\u5019\uff0c\u4f60\u53c8\u89c9\u5f97\u81ea\u5df1\u6ca1\u5e72\u4ec0\u4e48\uff0c\u8bb0\u5f97\u5f80\u524d\u591a\u7ffb\u51e0\u9875\u3002\u7ffb\u5230\u4e00\u6708\uff0c\u770b\u770b\u5f53\u65f6\u7684\u4f60\uff0c\u5149\u662f\u8d70\u8fdb\u90a3\u6247\u95e8\u5c31\u8981\u6512\u591a\u4e45\u7684\u52c7\u6c14\u3002"],"threads":[{"title":"\u505a\u4e86\u51e0\u4e2a\u6708\u7684\u7f51\u9875\uff0c\u600e\u4e48\u53ea\u7528\u4e86\u4e24\u4e2a\u6708\uff1f","refs":["E18","E23","E35"],"summary":"\u5ba4\u53cb\u5728\u7fa4\u91cc\u8bf4\u8fc7\u300c\u4eca\u665a\u4e0d\u56de\u300d\uff0c\u8fd8\u5f97\u6253\u5f00\u7f51\u9875\u518d\u70b9\u4e00\u6b21\u3002\u4f60\u4fee\u597d\u4e86\u91cd\u590d\u8ba1\u6570\u7684 bug\uff0c\u6700\u540e\u53d1\u73b0\uff0c\u591a\u4f59\u7684\u662f\u8fd9\u4e00\u6b65\u3002"},{"title":"\u540c\u4e00\u6279\u6570\u636e\uff0c\u4e3a\u4ec0\u4e48\u7b97\u51fa\u76f8\u53cd\u7684\u7ed3\u679c\uff1f","refs":["E22"],"summary":"\u5728 ChatGPT \u91cc\uff0c\u4f60\u5206\u6e05\u4e86\u300c\u4e00\u4e2a\u4eba\u901a\u5e38\u600e\u4e48\u9009\u300d\u548c\u300c\u4e00\u6b21\u51fa\u884c\u600e\u4e48\u9009\u300d\u3002\u8bf7 Codex \u628a\u884c\u7a0b\u6309\u4eba\u5217\u51fa\u6765\uff0c\u7b54\u6848\u5c31\u6709\u4e86\u7709\u76ee\u3002\u5149\u4e00\u4e2a\u4eba\u5c31\u8d70\u4e86\u4e5d\u8d9f\u3002"},{"title":"\u90a3\u4e03\u884c\u6570\u636e\uff0c\u540e\u6765\u627e\u5230\u4e86\u5417\uff1f","refs":["E14","E21","E37"],"summary":"\u56db\u6708\uff0c\u4e03\u884c\u8bb0\u5f55\u662f\u4f60\u81ea\u5df1\u627e\u56de\u6765\u7684\u3002\u516d\u6708\uff0c\u7a0b\u5e8f\u80fd\u6838\u5bf9\u603b\u6570\u4e86\u3002\u4e5d\u6708\uff0c\u65b0\u540c\u5b66\u8ffd\u95ee\uff0c\u5c11\u4e00\u884c\u53c8\u91cd\u590d\u4e00\u884c\u5462\uff1f\u5341\u6708\uff0c\u4f60\u7ed9\u8fd9\u79cd\u60c5\u51b5\u4e5f\u8865\u4e86\u6d4b\u8bd5\u3002"}]}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), D=JSON.parse($('#story').textContent), root=document.documentElement;
+const make=(parent,tag,txt,cls)=>{let el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;parent.append(el);return el};
+const num=n=>String(n).padStart(2,'0'),events=D.events.sort((a,b)=>a.month-b.month);
+document.title='AI 年度报告 · '+D.year+' · '+D.title.join('');$('#edition').textContent=D.year+'　/　YEAR IN REVIEW';
+for(let line of D.title)make($('h1'),'span',line);
+if(Math.max(...D.title.map(t=>Array.from(t).length))>6)$('h1').style.fontSize='clamp(34px,5vw,80px)';
+$('#lead').textContent=D.lead;$('#scope').textContent=D.scope+'　共收录 '+events.length+' 件事。'+(!D.activity&&new Set(events.map(e=>e.month)).size<D.through?'虚线月份暂无记录。':'');
+if(D.through<12)$('#letter h2').textContent='写给此刻的你';
+// The illustrated edition is self-contained. Images are attached only to reviewed events.
+const photos=D.frames||[], eventMap=new Map(events.map(e=>[e.id,e]));
+let bars=null;
+function addThreads(){
+ if(!D.threads?.length)return;
+ root.classList.add('dual');
+ $('#edition').textContent='ChatGPT  ×  Codex　/　'+D.year;
+ const block=make($('main'),'section',undefined,'chapter');block.id='threads';$('#months').before(block);
+ const link=make($('nav'),'a','线索');link.href='#threads';$('nav').prepend(link);
+ const start=$('.actions .cta');start.href='#threads';start.replaceChildren('看故事的下文');make(start,'span','↓');
+ const top=make(block,'div',undefined,'bundleTop');
+ const head=make(top,'div',undefined,'eyebrow');head.textContent='CHATGPT  ×  CODEX　/　对话线索';
+ const buttons=make(top,'div',undefined,'switchline');buttons.setAttribute('role','group');buttons.setAttribute('aria-label','选择一条跨平台线索');
+ const box=make(block,'div');box.setAttribute('aria-live','polite');
+ function selectThread(i){
+  const t=D.threads[i];box.replaceChildren();
+  Array.from(buttons.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+  make(box,'h2',t.title);
+  const grid=make(box,'div',undefined,'bookmark');
+  const refs=t.refs.map(k=>eventMap.get(k)).sort((a,b)=>a.month-b.month);
+  for(const event of refs){
+   for(const source of event.sources){
+    const b=make(grid,'button',undefined,'trace '+source.toLowerCase());
+    const track=make(b,'span',undefined,'track');make(track,'i',undefined,'dot');track.append(num(event.month)+' 月');
+    const wrapper=make(b,'span',undefined,'box'),label=make(wrapper,'span',source,'source');
+    make(label,'span','↗');const quote=event.prompts?.[source];
+    const title=(refs.length===1||event.sources.length>1)&&quote?'':event.title;
+    if(title)make(wrapper,'span',title,'moment');
+    const txt=make(wrapper,'span',quote?'「'+quote+'」':event.body,'utterance');
+    if(!title)txt.style.marginTop='20px';
+    b.setAttribute('aria-label',source+' · 回看'+event.month+'月的'+event.title);
+    b.onclick=()=>go(event.month,event.id);
+   }
+  }
+  const summary=make(box,'div',undefined,'resolve');make(summary,'b','结果');make(summary,'p',t.summary);
+ }
+ const seen=new Set();
+ D.threads.forEach((t,i)=>{
+  const first=eventMap.get(t.refs[0]);
+  const label=first.project&&!seen.has(first.project)&&first.project.length<=12?first.project:'线索 '+num(i+1);
+  seen.add(label);
+  const b=make(buttons,'button',label);b.onclick=()=>selectThread(i)
+ });
+ selectThread(0)
+}
+addThreads();
+
+function addPhoto(parent,f){
+ const fig=make(parent,'figure',undefined,'story-photo'),button=make(fig,'button'),img=make(button,'img');
+ img.alt=f.alt;img.src=f.src;img.loading='lazy';button.setAttribute('aria-label','放大插图 · '+f.caption);
+ make(button,'span','↗','zoom').setAttribute('aria-hidden','true');
+ const caption=make(fig,'figcaption'),ev=eventMap.get(f.event);
+ make(caption,'small',num(ev.month)+' 月  /  '+(ev.project||'日常'));caption.append(f.caption);
+ button.onclick=()=>zoomPhoto(f);
+ return fig
+}
+function zoomPhoto(f){
+ const overlay=make(document.body,'dialog'),img=make(overlay,'img');img.alt=f.alt;img.src=f.src;
+ overlay.setAttribute('aria-label',f.caption);
+ const close=make(overlay,'button','×','close');close.setAttribute('aria-label','关闭');close.onclick=()=>overlay.close();
+ const cap=make(overlay,'div',undefined,'caption');make(cap,'span',f.caption);
+ const ev=eventMap.get(f.event);
+ make(cap,'button','回到 '+ev.month+' 月 ↗').onclick=()=>{overlay.close();go(ev.month,ev.id)};
+ overlay.onclose=()=>overlay.remove();overlay.onclick=e=>{if(e.target===overlay)overlay.close()};overlay.showModal();
+}
+function addFilm(){
+ root.classList.add('illustrated');
+ const hero=$('.hero'),screen=make(hero,'div',undefined,'panorama'),image=make(screen,'img');
+ const motes=make(screen,'div',undefined,'motes');motes.setAttribute('aria-hidden','true');
+ for(let i=0;i<24;i++){
+  const p=make(motes,'i');p.style.left=(41+i*37%58)+'%';p.style.top=(26+i*23%72)+'%';
+  p.style.animationDelay=(-i*.81)+'s';p.style.animationDuration=(8+i%8)+'s'
+ }
+ const pager=make(hero,'div',undefined,'pager');
+ const where=make(pager,'a',undefined,'where');where.href='#months';where.setAttribute('aria-live','polite');
+ const prev=make(pager,'button','←'),next=make(pager,'button','→');
+ prev.setAttribute('aria-label','上一帧');next.setAttribute('aria-label','下一帧');
+ const strip=make($('#cover'),'div',undefined,'strip');strip.style.setProperty('--length',photos.length);
+ strip.setAttribute('role','group');strip.setAttribute('aria-label','年度画面');
+ let current=0;
+ function changeFrame(index){
+  current=(index+photos.length)%photos.length;
+  const f=photos[current],ev=eventMap.get(f.event);
+  image.src=f.src;image.alt=f.alt;
+  image.classList.remove('unveil');void image.offsetWidth;image.classList.add('unveil');
+  where.replaceChildren();make(where,'span',num(ev.month)+' 月');where.append(f.caption+' ↗');
+  where.onclick=e=>{e.preventDefault();go(ev.month,ev.id)};
+  Array.from(strip.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===current?'true':'false'));
+ }
+ photos.forEach((f,i)=>{
+  const b=make(strip,'button'),thumb=make(b,'img');thumb.src=f.src;thumb.alt='';b.dataset.idx=num(i+1);
+  make(b,'span',f.caption);b.onclick=()=>changeFrame(i);
+  b.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();changeFrame(i+(e.key==='ArrowRight'?1:-1));strip.children[current].focus()}}
+ });
+ prev.onclick=()=>changeFrame(current-1);next.onclick=()=>changeFrame(current+1);changeFrame(0);
+ if(photos.length===1){strip.hidden=true;strip.style.display='none';prev.remove();next.remove()}
+ for(let place of ['life','questions','portrait','letter']){
+  const chosen=photos.filter(f=>f.place===place);if(!chosen.length)continue;
+  const section=$('#'+place),row=make(section,'div',undefined,'visual-row');
+  (section.querySelector('.grid')||section.querySelector('p')).before(row);
+  for(let f of chosen)addPhoto(row,f)
+ }
+ const lifeGrid=$('#life .grid'),lifeItems=Array.from(lifeGrid.children);
+ if(lifeItems.length>6){
+  const fold=make($('#life'),'details');make(fold,'summary','展开其余 '+(lifeItems.length-4)+' 则日常');
+  const extra=make(fold,'div',undefined,'grid');
+  const picks=new Set(photos.filter(f=>f.place==='life').map(f=>f.event));
+  for(let i of [0,Math.floor(lifeItems.length/3),Math.floor(lifeItems.length*2/3),lifeItems.length-1,...lifeItems.keys()])
+    if(picks.size<4||lifeItems.filter(e=>picks.has(e.dataset.eid)).length<4)picks.add(lifeItems[i].dataset.eid);
+  const visible=lifeItems.filter(e=>picks.has(e.dataset.eid)).slice(0,4);
+  for(let el of lifeItems)if(!visible.includes(el))extra.append(el)
+ }
+}
+function plotUsage(summary,sums){
+ const maximum=Math.max(...D.activity.map(a=>a.ChatGPT+a.Codex));
+ const peaks=D.activity.filter(a=>a.ChatGPT+a.Codex===maximum);
+ if(maximum>0&&peaks.length===1){
+   make(summary,'div',peaks[0].month+' 月新会话最多，共 '+maximum+' 次','trend')
+ }
+ $('#months').classList.add('has-chart');
+ const key=make(summary,'div',undefined,'key');make(key,'b','合计 '+(sums[0]+sums[1])+' 次新会话');
+ make(key,'span','ChatGPT '+sums[0]);make(key,'span','Codex '+sums[1]);
+ bars=make(summary,'div',undefined,'mini-chart');bars.setAttribute('role','group');bars.setAttribute('aria-label','每月新会话量，选择月份回看');
+ const max=Math.max(1,...D.activity.flatMap(a=>[a.ChatGPT,a.Codex]));
+ for(let a of D.activity){
+  const b=make(bars,'button'),group=make(b,'span',undefined,'columns');
+  b.title=a.month+' 月 · ChatGPT '+a.ChatGPT+' 次 · Codex '+a.Codex+' 次';b.setAttribute('aria-label',b.title);
+  for(let k of ['ChatGPT','Codex']){let bar=make(group,'i');bar.style.height=a[k]*100/max+'%';bar.style.animationDelay=(a.month*.035)+'s'}
+  make(b,'small',num(a.month));b.onclick=()=>show(a.month);
+  b.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();let j=(a.month-1+(e.key==='ArrowRight'?1:-1)+D.through)%D.through;show(j+1);bars.children[j].focus()}}
+ }
+ make(summary,'p','点选月份，回看当时的提问和经历。','hint');
+ const obs=new IntersectionObserver(es=>{if(es[0].isIntersecting){bars.classList.add('play');obs.disconnect()}});obs.observe(bars)
+}
+function projectScene(total){
+ const scenes=photos.filter(f=>f.place==='projects');
+ if(!total&&!scenes.length)return;
+ const wrap=make($('#projects'),'div',undefined,'recap');$('#matrix').before(wrap);
+ for(let f of scenes)addPhoto(wrap,f);
+ if(!total||scenes.length===0)wrap.style.gridTemplateColumns='1fr';
+ if(!total)return;
+ const chart=make(wrap,'div',undefined,'breakdown');
+ const wheel=make(chart,'div',undefined,'donut'),value=make(wheel,'strong',total);make(value,'small','条项目记录');
+ const list=make(chart,'ul');list.setAttribute('aria-label','按阶段分布');
+ let progress=0;const stops=[];
+ for(let [stage,color] of [['讨论','var(--code)'],['尝试','var(--chat)'],['交付','var(--accent)'],['复盘','#ed879c']]){
+  const n=events.filter(e=>e.stage===stage).length;
+  if(n){stops.push(color+' '+progress+'% '+(progress+n*100/total)+'%');progress+=n*100/total}
+  const li=make(list,'li'),label=make(li,'span');make(label,'i').style.background=color;
+  label.append(stage);make(li,'b',n);
+ }
+ wheel.style.background='conic-gradient('+stops.join(',')+')'
+}
+
+let activityMonth;
+if(D.activity){
+ const sums=['ChatGPT','Codex'].map(k=>D.activity.reduce((n,a)=>n+a[k],0));
+ const summary=make($('#months'),'div',undefined,'activity');$('.months').before(summary);
+ plotUsage(summary,sums);
+ activityMonth=make($('#months'),'p',undefined,'activity');$('#entries').before(activityMonth);
+ activityMonth.setAttribute('aria-live','polite')
+}
+function entry(box,e){
+ let el=make(box,'article',undefined,'panel');el.dataset.eid=e.id;make(el,'div',num(e.month)+' 月　/　'+(e.project?e.project+' · '+e.stage:'日常')+'　·　'+e.id,'eyebrow');if(e.sources){
+   const tags=make(el,'div',undefined,'recordTags');for(const source of e.sources)make(tags,'span',source,source.toLowerCase())
+ }
+ make(el,'h3',e.title);make(el,'p',e.body);
+ for(let [tool,quote] of Object.entries(e.prompts||{})){
+  const p=make(el,'blockquote',undefined,'prompt');make(p,'b','问 '+tool).className=tool.toLowerCase();p.append(quote)
+ }
+ return el
+}
+function show(m,id){
+ const box=$('#entries');box.replaceChildren();
+ if(bars)Array.from(bars.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===m)));
+ if(activityMonth){const a=D.activity[m-1];activityMonth.textContent=m+' 月新会话　ChatGPT '+a.ChatGPT+' 次　·　Codex '+a.Codex+' 次'}
+ let rows=events.filter(e=>e.month===m);
+ if(id) rows.sort((a,b)=>(b.id===id)-(a.id===id));
+ for(let e of rows)entry(box,e);
+ if(!rows.length)make(box,'p',m+(D.activity?' 月没有收录事件。':' 月暂无记录。'));
+ Array.from($('.months').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===m)));
+}
+function go(m,id){show(m,id);location.hash='months';(bars||$('.months')).scrollIntoView({block:'start'});(bars||$('.months')).children[m-1].focus({preventScroll:true})}
+for(let m=1;m<=D.through;m++){
+ const has=events.some(e=>e.month===m),a=make($('#rail'),'a',num(m),has?'has':''),b=make($('.months'),'button',num(m)+'月',has?'':'empty');
+ a.href='#months';a.setAttribute('aria-label','回看 '+m+' 月');a.onclick=()=>show(m);b.onclick=()=>show(m);
+ b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();let j=(m-1+(e.key==='ArrowLeft'?-1:1)+D.through)%D.through;show(j+1);b.parentNode.children[j].focus()}}
+}
+show(events[0].month);
+if(D.life_note){
+ const note=make($('#life'),'p',D.life_note,'intro');
+ $('#life .grid').before(note);
+}
+let projects=new Map(),count=0,delivered=0;
+for(let e of events){
+ if(!e.project){entry($('#life .grid'),e);continue}
+ if(!projects.has(e.project))projects.set(e.project,[]);
+ projects.get(e.project).push(e);count++;if(e.stage==='交付')delivered++;
+}
+for(let [n,t] of [[projects.size,'个项目'],[count,'条项目记录'],[delivered,'次交付']]){
+ let s=make($('.stats'),'span');make(s,'b',n);s.append(t);
+}
+for(let [name,rows] of projects){
+ let det=make($('#matrix'),'details'),sum=make(det,'summary');
+ make(sum,'strong',name);make(sum,'small',rows.length+' 件事 · '+new Set(rows.map(e=>e.month)).size+' 个月有记录 · '+rows.filter(e=>e.stage==='交付').length+' 次交付');
+ const grid=make(det,'div',undefined,'grid');for(let e of rows)entry(grid,e);
+ const heat=make($('#matrix'),'div',undefined,'heat');
+ for(let m=1;m<=D.through;m++){
+ let sel=rows.filter(e=>e.month===m),cell=make(heat,sel.length?'button':'span',num(m));
+ if(sel.length)cell.textContent=num(m)+' •';cell.title=name+' · '+m+' 月 · '+sel.length+' 件事';cell.setAttribute('aria-label',cell.title);
+ if(sel.length)cell.onclick=()=>go(m,sel[0].id);
+ }
+}
+if(!count)$('#projects .intro').textContent='授权记录中暂无可归类的项目。';
+for(let group of ['questions','portrait']){
+ for(let item of D[group]){
+ let panel=make($('#'+group+' .grid'),'article',undefined,'panel');make(panel,'h3',item.title);
+ for(let [key,label] of [['answer','一种可能的答案'],['strength','可贵之处'],['cost','可能的代价'],['try','下次可以试试']]){
+ if(item[key]){make(panel,'h4',label);make(panel,'p',item[key])}}
+ for(let r of item.refs){let e=events.find(ev=>ev.id===r),btn=make(panel,'button',e.month+' 月 · '+r,'evidence');btn.onclick=()=>go(e.month,r)}
+ }}
+for(let id of ['life','questions','portrait'])if(!$('#'+id+' .grid').children.length)make($('#'+id+' .grid'),'p',id==='life'?'这一部分未收录日常片段。':'目前的记录不足以支持判断。');
+for(let line of D.letter)make($('#letter'),'p',line);
+if(photos.length)addFilm();
+if(count||photos.length)projectScene(count);
+
+// Original procedural cover illustrations. Keep all drawing coordinates in a fixed view box.
+const canvas=$('canvas'),c=canvas.getContext('2d'),TAU=2*Math.PI,{sin,cos}=Math;
+const circle=(x,y,r,fill,stroke,w=1)=>{c.beginPath();c.arc(x,y,r,0,TAU);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke()}};
+function rand(){let n=314159;return ()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)}
+function glow(x,y,r,color){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');circle(x,y,r,g)}
+function signal(t){
+ let rng=rand();c.translate(375,310);c.scale(.94,.94);c.rotate(-.34);
+ glow(0,0,312,'#38318d96');glow(125,-72,208,'#006b8b68');glow(-128,103,189,'#6431c05c');
+ for(let i=0;i<350;i++){let a=rng()*TAU,r=rng()*297;circle(r*cos(a),r*sin(a),.15+rng()*.9,'#d4faff88')}
+ c.strokeStyle='#abb0ff44';c.lineWidth=.65;c.beginPath();c.ellipse(0,0,322,207,.87,0,TAU);c.stroke();
+ const g=c.createLinearGradient(-207,170,203,-188);
+ ['#5038ff','#8c78ff','#ffd2ff','#8164ff','#575bff','#38eeff','#c7ffff'].forEach((s,i)=>g.addColorStop(i/6,s));
+ c.globalCompositeOperation='lighter';c.strokeStyle=g;
+ for(let j=0;j<118;j++){
+  let u=j/117,phase=u*TAU+t*.26;c.globalAlpha=.34+.23*cos(phase*3);c.lineWidth=.8;
+  c.beginPath();
+  for(let i=0;i<=300;i++){
+   let a=TAU*i/300,p=a*3+phase+t*.19;
+   let r=176+43*cos(a*3+t*.35)+22*sin(2*a-t*.42)+56*cos(p)+14*cos(a*5-phase);
+   let x=r*cos(a)+38*cos(phase+a),y=.87*r*sin(a)+59*sin(phase+a+.6)+15*cos(phase*2-a);
+   if(!i)c.moveTo(x,y);else c.lineTo(x,y);
+  }c.closePath();c.stroke();
+ }
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ for(let j=0;j<2;j++){
+ c.save();c.rotate(.87);let a=2.68+j*3.24+t*.13,x=322*cos(a),y=207*sin(a);glow(x,y,17,'#afffffaa');circle(x,y,3.6,'#d7fcff');c.restore()}
+}
+function paper(t){
+ const rng=rand(); c.translate(379,313);c.save();c.beginPath();c.arc(0,0,258,0,TAU);c.clip();
+ c.fillStyle='#f0d9b4';c.fillRect(-280,-280,560,560);
+ circle(43,-54+7*sin(t*.45),151,'#ec5433');
+ for(let i=0;i<23;i++){c.fillStyle='#f0d9b4';c.fillRect(-260,-72+i*8,520,i*.23)}
+ for(let j=0;j<6;j++){
+ c.fillStyle=['#df9671','#c46a41','#b74a28','#62766b','#354e45','#1b322e'][j];c.beginPath();c.moveTo(-270,270);
+ for(let x=-270;x<=270;x+=2){
+ let y=9+j*40+sin(x/77+j*1.25+.1*sin(t*.4))*42+cos(x/36+j)*13+sin(x/9+j)*3+rng()*3;
+ c.lineTo(x,y)}c.lineTo(270,270);c.closePath();c.fill();
+ }
+ for(let i=0;i<17000;i++){c.fillStyle=i%2?'#301b0716':'#fff8d724';c.fillRect(rng()*520-260,rng()*520-260,1,1.6)}c.restore();
+ circle(0,0,271,null,'#a0362088',.75);
+ for(let i=0;i<5;i++){c.save();c.translate(-147+i*22+8*sin(t*.55),-119+cos(i*4)*16);c.scale(.7+i*.07,.7+i*.07);c.beginPath();c.moveTo(-9,-3);c.quadraticCurveTo(-4,-4,0,2);c.quadraticCurveTo(4,-5,10,-4);c.strokeStyle='#342317';c.lineWidth=1.8;c.stroke();c.restore()}
+}
+function star(x,y,n,r,inner,color,angle){c.save();c.translate(x,y);c.rotate(angle);c.fillStyle=color;c.beginPath();for(let i=0;i<n*2;i++){let a=i*Math.PI/n,d=i%2?inner:r;c.lineTo(cos(a)*d,sin(a)*d)}c.closePath();c.fill();c.restore()}
+function pop(t){
+ c.translate(383,312);c.scale(.90,.90);
+ star(0,0,18,306,224,'#e4ff58',t*.07);
+ circle(0,0,222,'#12123b');for(let i=0;i<26;i++)circle(0,0,104+i*4.4,null,i%4?'#7f7af3':'#d3cbff',.8);
+ c.save();c.rotate(t*.32-.6);
+ for(let i=0;i<2;i++){c.beginPath();c.arc(0,0,221,-.25,.25);c.arc(0,0,95,.25,-.25,true);c.fillStyle='#aaaaff50';c.fill();c.rotate(Math.PI)}
+ circle(0,0,96,'#ff815f');circle(0,0,86,null,'#181340',1.6);star(0,0,8,76,31,'#181340',.4);circle(0,0,11,'#f7f8ec');
+ c.restore();c.rotate(-.42);c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.ellipse(0,0,344,120,0,-.4,3.48);c.stroke();
+ star(-231,90,4,59,16,'#fff',t*.22);star(252,-73,4,38,10,'#ff927b',-.23*t);
+}
+const theme=$('#theme'),pause=$('#pause'),media=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=media.matches,running=0,time=0,last=0,visible=true;
+theme.value=root.dataset.theme;
+function draw(){if(photos.length)return;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,720,630);c.save();({signal,paper,pop})[theme.value](time);c.restore()}
+function tick(now){if(now-last>42){time+=Math.min(.08,(now-last)/1000);last=now;draw()}running=requestAnimationFrame(tick)}
+function sync(){cancelAnimationFrame(running);root.classList.toggle('paused',paused);pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'播放动效':'暂停动效');draw();if(!photos.length&&!paused&&visible&&!document.hidden)running=requestAnimationFrame(tick)}
+theme.onchange=()=>{root.dataset.theme=theme.value;time=0;sync()};
+pause.onclick=()=>{paused=!paused;sync()};media.onchange=()=>{paused=media.matches;sync()};document.addEventListener('visibilitychange',sync);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;sync()}).observe(canvas);sync();
+</script></body></html>

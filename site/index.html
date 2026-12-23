@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="翻开四份虚构的年度报告，看看 ChatGPT 和 Codex 里的对话，怎样串起科研、编程、创作和日常生活。">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>AI 年度报告 · 四份互动样报</title>
+<style>
+*{box-sizing:border-box}html{background:#0a0b11;color:#f7f8fe;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:radial-gradient(ellipse 72% 36% at 55% 0,#20214388,transparent);min-height:100vh}
+main,header,footer{width:min(1140px,91%);margin:auto}
+header,footer,.line,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{min-height:76px;border-bottom:1px solid #ffffff1a}
+.brand{font-size:18px;font-weight:650;gap:9px}.brand svg{color:#adfff1}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #adfff1;outline-offset:5px}
+header a{font-size:14px;border:1px solid #ffffff38;padding:6px 15px;border-radius:50px}
+header a:hover,footer a:hover{color:#adfff1}
+.intro{padding:clamp(28px,4vw,62px) 0 32px}h1{font-size:clamp(32px,4vw,56px);line-height:1.23;letter-spacing:-.04em;margin:0 0 12px}
+h1 span{color:#adfff1}p{margin:0;color:#bec2d3}
+section{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{display:block;position:relative;background:#14151f;box-shadow:0 0 0 1px #ffffff22;border-radius:19px;overflow:hidden;transition:transform .32s,box-shadow .32s}
+img{width:100%;aspect-ratio:1.6;display:block;object-fit:cover;object-position:top}
+.line{padding:16px 20px;border-top:1px solid #ffffff14}
+h2{font-size:18px;line-height:1.5;margin:0}small{font-size:14px;font-weight:400;color:#bec2d3;margin-left:14px}
+.arrow{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#ffffff10;color:var(--tint);transition:transform .3s}
+@media(hover:hover){.card:hover{transform:translateY(-5px);box-shadow:0 0 0 1px var(--tint),0 18px 50px #0005}.card:hover .arrow{transform:translateX(3px);color:#10111b;background:var(--tint)}}
+footer{padding:32px 0 42px;font-size:14px;color:#bec2d3}footer a{flex-shrink:0;color:#eee}
+@media(max-width:800px){section{gap:16px}.line{padding:12px 14px}small{display:block;margin:3px 0 0}header{min-height:64px}.intro{padding-bottom:24px}.intro p{font-size:15px}}
+@media(max-width:650px){section{grid-template-columns:1fr;gap:22px}footer{align-items:flex-start;flex-direction:column}.brand{font-size:16px}header a{padding:5px 12px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:show .55s ease backwards}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}@keyframes show{from{opacity:0;transform:translateY(14px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="16" cy="16" rx="6" ry="14"/><ellipse cx="16" cy="16" rx="6" ry="14" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="6" ry="14" transform="rotate(120 16 16)"/></svg>AI 年度报告</div><a href="https://github.com/davidweidawang/AI-Annual-Report">GitHub ↗</a></header>
+<main>
+<div class="intro"><h1>想先翻开<span>哪一份？</span></h1>
+<p>从一副泳镜，到一段街头录音。点开封面，看看 ChatGPT 和 Codex 里，那些聊过的事后来怎么样了。</p></div>
+<section aria-label="四份互动样报">
+<a class="card" href="research.html" style="--tint:#ffd88b"><img src="research-signal.webp" alt="今年好像没干什么？"><div class="line"><h2>插画纪事<small>生活与科研</small></h2><span aria-hidden="true" class="arrow">→</span></div></a>
+<a class="card" href="code.html" style="--tint:#aafff4"><img src="code.webp" alt="那七行数据，找到了。"><div class="line"><h2>深空频谱<small>编程与项目</small></h2><span aria-hidden="true" class="arrow">→</span></div></a>
+<a class="card" href="growth.html" style="--tint:#ffb592"><img src="growth.webp" alt="这一次，我举手了。"><div class="line"><h2>日落纸刊<small>个人成长</small></h2><span aria-hidden="true" class="arrow">→</span></div></a>
+<a class="card" href="music.html" style="--tint:#e4ff58"><img src="pop.png" alt="把城市，听了一遍。"><div class="line"><h2>撞色唱片<small>兴趣与创作</small></h2><span aria-hidden="true" class="arrow">→</span></div></a>
+</section>
+</main>
+<footer><p>样报采用虚构记录。体验无需登录，也无需提供聊天记录。</p><a href="https://github.com/davidweidawang/AI-Annual-Report#换成你的一年">制作我的年度报告 ↗</a></footer>
+</body></html>

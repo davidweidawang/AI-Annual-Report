@@ -1,0 +1,17 @@
+{"type": "event_msg", "timestamp": "2025-06-03T10:15:00+00:00", "payload": {"type": "user_message", "message": "先别重构。造一份有空编号和重复编号的样例，让旧代码把行弄丢。我要先看到失败。"}}
+{"type": "event_msg", "timestamp": "2025-06-03T11:15:00+00:00", "payload": {"type": "user_message", "message": "复现通过了。把待核对的也算进去，总行数对上了。漏写一行时测试会失败。"}}
+{"type": "event_msg", "timestamp": "2025-06-09T11:15:00+00:00", "payload": {"type": "user_message", "message": "给我一张按参与者汇总的小表，保留原始行号。两个算法都留着，不要选结果好看的那个。"}}
+{"type": "event_msg", "timestamp": "2025-06-09T12:15:00+00:00", "payload": {"type": "user_message", "message": "对完了。有一个人贡献了九次行程，按人和按行程汇总得到的方向确实不一样。"}}
+{"type": "event_msg", "timestamp": "2025-06-15T10:15:00+00:00", "payload": {"type": "user_message", "message": "同一人连点两次应该还是一份饭。先帮我写一个会失败的用例。"}}
+{"type": "event_msg", "timestamp": "2025-07-09T10:15:00+00:00", "payload": {"type": "user_message", "message": "假设新同学从来没见过我的目录。用一个空文件夹跑样例，告诉我第一处会卡在哪里。"}}
+{"type": "event_msg", "timestamp": "2025-07-09T11:15:00+00:00", "payload": {"type": "user_message", "message": "已发第一版，同学自己跑通了，还找出两张重复导出的表，帮我补一下版本说明。"}}
+{"type": "event_msg", "timestamp": "2025-07-15T10:15:00+00:00", "payload": {"type": "user_message", "message": "晚饭页上线了。第一周填了五天，周末两天没做饭。"}}
+{"type": "event_msg", "timestamp": "2025-08-09T10:15:00+00:00", "payload": {"type": "user_message", "message": "先停。沿着一条坏数据走一遍，给我看它从读进来到写出去经过了哪些函数。"}}
+{"type": "event_msg", "timestamp": "2025-08-09T11:15:00+00:00", "payload": {"type": "user_message", "message": "这次重构我只留了两个测试和提示文案。我想自己看懂每一步。"}}
+{"type": "event_msg", "timestamp": "2025-10-03T10:15:00+00:00", "payload": {"type": "user_message", "message": "总数相等还不够。请分别验证每条来源记录都有去向，以及重复行程不会被当成两次出行。"}}
+{"type": "event_msg", "timestamp": "2025-10-03T11:15:00+00:00", "payload": {"type": "user_message", "message": "修订版已经发出，重复和遗漏同时出现的测试也过了。"}}
+{"type": "event_msg", "timestamp": "2025-10-09T10:15:00+00:00", "payload": {"type": "user_message", "message": "试讲卡在带空格的路径了，能不能把这个问题当成第一道练习？"}}
+{"type": "event_msg", "timestamp": "2025-11-09T10:15:00+00:00", "payload": {"type": "user_message", "message": "把练习和答案分开。练习里只放四行假记录，确保大家能在本地从头跑一遍。"}}
+{"type": "event_msg", "timestamp": "2025-11-09T11:15:00+00:00", "payload": {"type": "user_message", "message": "十二个人做完了练习，我把练习包发到组里了。记录下大家卡住的地方。"}}
+{"type": "event_msg", "timestamp": "2025-12-09T10:15:00+00:00", "payload": {"type": "user_message", "message": "帮我查第一题究竟导入了什么。只改第一题，后面的绘图练习先别动。"}}
+{"type": "event_msg", "timestamp": "2025-12-09T11:15:00+00:00", "payload": {"type": "user_message", "message": "第一题去掉了绘图库，我们一起在干净环境里跑完了。"}}

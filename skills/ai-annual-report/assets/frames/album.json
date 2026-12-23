@@ -1,0 +1,47 @@
+{
+  "reviewed": true,
+  "frames": [
+    {
+      "file": "pool.webp",
+      "event": "E28",
+      "caption": "第一个二十五米",
+      "alt": "泳镜搁在泳池边，水面映着湛蓝色的光。",
+      "place": "life"
+    },
+    {
+      "file": "field.webp",
+      "event": "E13",
+      "caption": "午后的树荫",
+      "alt": "路口的树影铺满地面，学生在街边记录光线。",
+      "place": "projects"
+    },
+    {
+      "file": "lab.webp",
+      "event": "E22",
+      "caption": "深夜的两张表",
+      "alt": "夜色中的研究桌，亮着的电脑旁有纸地图和铅笔。",
+      "place": "questions"
+    },
+    {
+      "file": "avenue.webp",
+      "event": "E01",
+      "caption": "地铁口的岔路",
+      "alt": "夕阳照在广场和梧桐小径之间的岔路口，一位背包学生正要选路。",
+      "place": "cover"
+    },
+    {
+      "file": "kitchen.webp",
+      "event": "E35",
+      "caption": "今晚几个人吃饭",
+      "alt": "三只碗放在合租厨房里，热气从饭锅中升起。",
+      "place": "life"
+    },
+    {
+      "file": "end.webp",
+      "event": "E48",
+      "caption": "路尽头的包子铺",
+      "alt": "冬日傍晚，两个人并肩走向街边亮着灯的蒸笼。",
+      "place": "letter"
+    }
+  ]
+}
