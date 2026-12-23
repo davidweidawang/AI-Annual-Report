@@ -1,0 +1,45 @@
+<!-- The demo stays silent and does not load media until the reader opts in. -->
+<style>
+.tools #listen{display:flex;width:auto;align-items:center;justify-content:center;gap:6px;padding:0 12px;white-space:nowrap}
+#listen svg{width:17px;height:17px;fill:currentColor}
+#listen[aria-pressed=true]{background:var(--accent);color:var(--on)}
+#listen[aria-pressed=false] .stop,#listen[aria-pressed=true] .start{display:none}
+#sound-status{position:fixed;width:max-content;max-width:88vw;top:80px;right:6%;z-index:8;background:var(--fg);color:var(--bg);font-size:14px;line-height:1.5;border-radius:12px;pointer-events:none}
+#sound-status:not(:empty){padding:10px 16px;box-shadow:0 6px 28px #0002}
+@media(max-width:1160px){.tools #listen{width:38px;padding:0}#listen span{display:none}}
+@media(max-width:740px){.tools #listen{width:34px}#sound-status{top:65px}}
+@media(max-width:359px){.bar .brand{font-size:14px;gap:3px}.bar .brand svg{width:20px}}
+</style>
+<span id="sound-status" role="status"></span>
+<script>
+(()=>{
+ const title='《~TITLE~》',button=document.createElement('button'),status=document.getElementById('sound-status');
+ const track=new Audio();
+ let timer;
+ button.type='button';button.id='listen';
+ button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M9 4L21 2v14a4 3.3 0 1 1-2-2.86V7L11 8.5V18a4 3.3 0 1 1-2-2.86Z"/><path class="stop" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><span>配乐</span>';
+ document.getElementById('pause').before(button);
+ track.loop=true;track.volume=0.52;track.preload='none';
+ function show(text){
+  clearTimeout(timer);status.textContent=text;
+  timer=setTimeout(()=>status.textContent='',2600);
+ }
+ function update(){
+  const label=(track.paused?'播放':'暂停')+'配乐'+title;
+  button.title=label;button.setAttribute('aria-label',label);
+  button.setAttribute('aria-pressed',String(!track.paused));
+ }
+ button.onclick=async()=>{
+  if(!track.paused){track.pause();show('配乐已暂停');return}
+  if(!track.src||track.error)track.src='audio/~KEY~.mp3';
+  show('加载配乐中…');
+  try{await track.play()}catch(e){if(e.name!=='AbortError')show('配乐暂时无法播放，点击可重试');update()}
+ };
+ track.onplaying=()=>{update();show('正在播放 '+title)};
+ track.onpause=update;
+ track.onerror=()=>{update();show('配乐暂时无法播放，点击可重试')};
+ addEventListener('pagehide',()=>{track.pause();status.textContent=''});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){track.pause();status.textContent=''}});
+ update();
+})();
+</script>

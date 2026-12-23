@@ -242,13 +242,61 @@ p.activity{font-size:16px;color:var(--fg)}
 
 .brand{letter-spacing:0;font-family:system-ui,"PingFang SC",sans-serif}.wordmark{font:600 15px/1 Arial,sans-serif;color:var(--dim);letter-spacing:-.03em}
 @media(max-width:1150px){.wordmark{display:none}}
+
+/* A quieter reading view. Keep chapter navigation within reach on small screens. */
+:root{--reading:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header .bar{position:relative}
+.chapter{padding-block:clamp(50px,6.8vw,100px)}
+.chapter>.eyebrow{font:550 14px/1.6 var(--reading);letter-spacing:.04em}
+.chapter>h2{font-size:clamp(29px,3.6vw,52px);line-height:1.32;margin:12px 0 26px}
+.panel p,.intro,#lead{line-height:1.85;text-wrap:pretty}
+.chapter .intro{margin-top:0}
+.panel h3{line-height:1.45}
+.panel .eyebrow{letter-spacing:.025em;font:500 14px/1.5 var(--reading)}
+.dual:not(.illustrated) .hero .secondary{background:none}
+.tools #chapters{display:none}
+#portrait .grid,#questions .grid{display:block;max-width:860px;margin:0 auto}
+#portrait>.eyebrow,#portrait>h2,#portrait>.intro{max-width:860px;margin-inline:auto}
+#portrait .panel,#questions .panel{border:0;border-top:1px solid var(--line);background:none;padding:24px 0 32px;border-radius:0}
+#portrait .panel[hidden]{display:none!important}
+#portrait .panel h3,#questions .panel h3{margin:0 0 16px;font-size:clamp(23px,2.2vw,32px)}
+#portrait .panel p,#questions .panel p{font-size:clamp(16px,1.35vw,19px);color:var(--fg);margin-bottom:16px;max-width:43em}
+#portrait .panel p.prompt-next,#questions .panel p.prompt-next{border-left:2px solid var(--accent);padding:3px 0 3px 18px;color:var(--dim);margin:22px 0}
+#portrait .grid .sources,#questions .grid .sources{border:0;background:none;padding:0;margin:0}
+.sources summary{font:500 15px/1.7 var(--reading);cursor:pointer;color:var(--accent);display:list-item}
+.sources .evidence{display:block;margin:10px 0;padding:6px 0;line-height:1.55;font-size:15px;text-align:left}
+.thoughts{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.thoughts button{min-width:44px;border:1px solid var(--line);border-radius:32px;padding:6px 15px;font:550 14px/1.65 var(--reading);color:var(--dim)}
+.thoughts [aria-pressed=true]{background:var(--accent);border-color:transparent;color:var(--on)}
+#letter p{font-size:clamp(18px,1.6vw,23px);margin:20px 0}
+#letter{max-width:760px}
+#letter .eyebrow,#portrait>.eyebrow{display:flex;align-items:center;gap:10px}
+#letter .eyebrow:before,#portrait>.eyebrow:before{content:'✦';font-size:22px}
+#scope{font-size:14px;margin:18px 0 0}
+#months .trend{margin-top:6px;font-size:clamp(18px,1.6vw,23px)}
+#months .key{flex-wrap:wrap}
+#portrait .panel:not([hidden]){animation:arrive .38s ease both}
+@keyframes arrive{from{opacity:.35;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){#portrait .panel:not([hidden]){animation:none}}
+@media(max-width:1070px){
+ header nav{display:none} .tools #chapters{display:grid;place-items:center;font-size:18px}
+ header nav.open{display:grid;position:absolute;right:0;top:calc(100% - 4px);min-width:156px;padding:10px;gap:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px #0003;z-index:12}
+ header nav a{padding:8px 20px;font-size:16px}header nav.open{max-height:calc(100svh - 90px);overflow:auto}
+}
+@media(max-width:490px){
+ .bar .brand{font-size:15px;gap:4px}.bar .brand svg{width:22px}
+ .bar .tools{gap:5px}
+ #portrait .panel,#questions .panel{padding-bottom:18px}
+ .tools #chapters{font-size:16px}
+}
+@media(max-width:365px){.bar .brand svg{display:none}.bar .tools{gap:3px}.tools select{padding:0 19px 0 7px}.tools label:after{right:5px}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#cover"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><ellipse cx="16" cy="16" rx="6" ry="14"/><ellipse cx="16" cy="16" rx="6" ry="14" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="6" ry="14" transform="rotate(120 16 16)"/></svg>AI 年度报告</a>
-<nav><a href="#months">逐月</a><a href="#life">日常</a><a href="#projects">项目</a><a href="#questions">追问</a><a href="#portrait">画像</a><a href="#letter">来信</a></nav>
-<div class="tools"><label><select id="theme" aria-label="视觉主题"><option value="signal">深空频谱</option><option value="paper">日落纸刊</option><option value="pop">撞色唱片</option></select></label><button id="pause" aria-label="暂停动效">Ⅱ</button></div>
+<nav id="toc" aria-label="年报目录"><a href="#months">逐月</a><a href="#life">日常</a><a href="#projects">项目</a><a href="#questions">问题</a><a href="#portrait">我眼里的你</a><a href="#letter">给你的信</a></nav>
+<div class="tools"><label><select id="theme" aria-label="视觉主题"><option value="signal">深空频谱</option><option value="paper">日落纸刊</option><option value="pop">撞色唱片</option></select></label><button id="pause" aria-label="暂停动效">Ⅱ</button><button id="chapters" type="button" aria-label="目录" aria-expanded="false" aria-controls="toc">☰</button></div>
 </div></header>
 <main class="wrap">
 <section id="cover">
@@ -256,17 +304,17 @@ p.activity{font-size:16px;color:var(--fg)}
 <div class="art"><canvas width="1440" height="1260" aria-hidden="true"></canvas></div>
 <div class="copy"><div class="label"><span id="edition"></span><span class="tag">虚构示例</span></div>
 <h1></h1><p id="lead"></p>
-<div class="actions"><a class="cta" href="#months">开始回放 <span>↓</span></a><a class="secondary" href="#projects">项目全景　↗</a></div></div>
+<div class="actions"><a class="cta" href="#months">一起翻翻 <span>↓</span></a><a class="secondary" href="#projects">看项目　↗</a></div></div>
 </div>
 <div class="rail" id="rail"><strong>月度索引</strong></div></section>
-<section class="chapter" id="months"><div class="eyebrow">01　/　REPLAY</div><h2>这一年，逐月翻开</h2><p class="intro" id="scope"></p><div class="months"></div><div class="grid" id="entries" aria-live="polite"></div></section>
-<section class="chapter" id="life"><div class="eyebrow">02　/　OFF THE CLOCK</div><h2>项目之外</h2><div class="grid"></div></section>
-<section class="chapter" id="projects"><div class="eyebrow">03　/　PROJECT INDEX</div><h2>项目全景</h2><div class="stats"></div><p class="intro">每件事只计入一个主项目。带圆点的月份有记录，点击回看当月，展开项目看各阶段。交付按事件计，不代表项目已完结。</p><div id="matrix"></div></section>
-<section class="chapter" id="questions"><div class="eyebrow">04　/　OPEN QUESTIONS</div><h2>反复出现的问题</h2><div class="grid"></div></section>
-<section class="chapter" id="portrait"><div class="eyebrow">05　/　PORTRAIT</div><h2>记录里看见的你</h2><p class="intro">这些是根据片段做出的推测。点月份可以回看依据，也可以保留不同的理解。</p><div class="grid"></div></section>
-<section class="chapter" id="letter"><div class="eyebrow">06　/　DEAR YOU</div><h2>写给年末的你</h2></section>
+<section class="chapter" id="months"><div class="eyebrow">01　逐月回顾</div><h2>这一年，你都在忙什么？</h2><p class="intro" id="scope"></p><div class="months"></div><div class="grid" id="entries" aria-live="polite"></div></section>
+<section class="chapter" id="life"><div class="eyebrow">02　日常</div><h2>还有这些小事</h2><div class="grid"></div></section>
+<section class="chapter" id="projects"><div class="eyebrow">03　项目</div><h2>那些想法，后来呢？</h2><div class="stats"></div><p class="intro">点亮的月份可以回看。每件事只算进一个项目，同一个项目可以交付好几次。</p><div id="matrix"></div></section>
+<section class="chapter" id="questions"><div class="eyebrow">04　聊过不止一次</div><h2>有些问题，你又问了一遍</h2><div class="grid"></div></section>
+<section class="chapter" id="portrait"><div class="eyebrow">05　人物画像</div><h2>我眼里的你</h2><p class="intro">只凭这些对话，我可能猜错了。你读读看，像你吗？</p><div class="grid"></div></section>
+<section class="chapter" id="letter"><div class="eyebrow">最后，想写封信给你</div><h2>见字如面</h2></section>
 </main><footer class="wrap"><span>AI 年度报告　·　虚构示例</span><a href="#cover">回到封面 ↑</a></footer>
-<script type="application/json" id="story">{"year":2025,"through":12,"scope":"\u6839\u636e\u4e00\u4efd\u865a\u6784\u7684\u58f0\u97f3\u65e5\u8bb0\u6574\u7406\u3002\u6309\u4e8b\u60c5\u53d1\u751f\u7684\u6708\u4efd\u5f52\u6863\uff0c\u540c\u4e00\u4ef6\u4e8b\u53ea\u8bb0\u4e00\u6b21\u3002","title":["\u628a\u57ce\u5e02\uff0c","\u542c\u4e86\u4e00\u904d\u3002"],"lead":"\u5e74\u521d\u60f3\u5f55\u4e0b\u6574\u5ea7\u57ce\u3002\u5230\u4e86\u51ac\u5929\uff0c\u6700\u820d\u4e0d\u5f97\u5220\u7684\uff0c\u7adf\u7136\u662f\u9762\u5305\u51fa\u7089\u540e\u90a3\u5341\u79d2\u7ec6\u5c0f\u7684\u567c\u556a\u58f0\u3002","events":[{"id":"E01","month":1,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u5c1d\u8bd5","title":"\u7b2c\u4e00\u6761\u5f55\u97f3\uff0c\u5168\u662f\u98ce","body":"\u7ad9\u5728\u6865\u4e0a\u7b49\u4e86\u534a\u5c0f\u65f6\uff0c\u8f6e\u8239\u5728\u98ce\u91cc\u53ea\u5269\u4e00\u4e2a\u6a21\u7cca\u7684\u4f4e\u97f3\u3002\u56de\u5bb6\u7528\u65e7\u56f4\u5dfe\u7f1d\u4e86\u9632\u98ce\u5957\u3002"},{"id":"E02","month":2,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u5c1d\u8bd5","title":"\u540c\u4e00\u8def\u53e3\uff0c\u65e9\u665a\u4e24\u6b21","body":"\u65e9\u6668\u662f\u5377\u5e18\u95e8\uff0c\u665a\u4e0a\u662f\u5378\u8d27\u7684\u5c0f\u8f66\u3002\u628a\u4e24\u6bb5\u58f0\u97f3\u63a5\u5728\u4e00\u8d77\uff0c\u7b2c\u4e00\u6b21\u542c\u51fa\u4e86\u65f6\u95f4\u3002"},{"id":"E03","month":3,"project":"\u58f0\u97f3\u5730\u56fe","stage":"\u8ba8\u8bba","title":"\u4e00\u6761\u8def\u53ef\u4ee5\u9760\u8033\u6735\u8ba4\u51fa\u6765\u5417\uff1f","body":"\u753b\u4e0b\u4ece\u8f66\u7ad9\u5230\u9762\u5305\u5e97\u7684\u516d\u4e2a\u8def\u53e3\u3002\u51b3\u5b9a\u5148\u62ff\u6389\u5730\u540d\uff0c\u8bf7\u670b\u53cb\u53ea\u542c\u58f0\u97f3\u731c\u65b9\u5411\u3002"},{"id":"E04","month":3,"title":"\u6563\u6b65\u4e5f\u53ef\u4ee5\u7a7a\u7740\u624b","body":"\u5fd8\u4e86\u5e26\u5f55\u97f3\u7b14\u3002\u8d70\u8fc7\u82b1\u5e02\u7684\u65f6\u5019\uff0c\u624d\u53d1\u89c9\u81ea\u5df1\u5df2\u7ecf\u5f88\u4e45\u6ca1\u6709\u505c\u4e0b\u6765\u6311\u4e00\u675f\u82b1\u3002"},{"id":"E05","month":4,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u4ea4\u4ed8","title":"\u53d1\u51fa\u7b2c\u4e00\u671f\uff0c\u4e24\u5206\u534a\u949f","body":"\u628a\u5907\u9009\u7684\u4e03\u4e2a\u7247\u5934\u5168\u5220\u6389\uff0c\u8ba9\u6e05\u6668\u5f00\u95e8\u7684\u58f0\u97f3\u76f4\u63a5\u5f00\u59cb\u3002\u7b2c\u4e00\u6b21\u628a\u94fe\u63a5\u53d1\u7ed9\u670b\u53cb\u3002"},{"id":"E06","month":5,"project":"\u58f0\u97f3\u5730\u56fe","stage":"\u5c1d\u8bd5","title":"\u628a\u8ff7\u8def\u7684\u5730\u65b9\u5708\u51fa\u6765","body":"\u4e24\u4f4d\u8bd5\u8d70\u7684\u670b\u53cb\u90fd\u5728\u7b2c\u4e09\u4e2a\u8def\u53e3\u62d0\u9519\u4e86\u5f2f\u3002\u539f\u6765\u9694\u58c1\u8857\u4e5f\u6709\u4e00\u5bb6\u7528\u94dc\u94c3\u7684\u5e97\u3002"},{"id":"E07","month":6,"title":"\u5b66\u4f1a\u542c\u9762\u5305\u51b7\u5374","body":"\u7b2c\u4e00\u6b21\u70e4\u51fa\u4e86\u8106\u58f3\u3002\u5728\u53a8\u623f\u5b89\u9759\u5730\u7ad9\u4e86\u5341\u5206\u949f\uff0c\u542c\u89c1\u4e00\u8fde\u4e32\u50cf\u5c0f\u96e8\u4e00\u6837\u7684\u58f0\u97f3\u3002"},{"id":"E08","month":7,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u5c1d\u8bd5","title":"\u96e8\u58f0\uff0c\u526a\u5230\u7b2c\u4e94\u7248","body":"\u5728\u4e94\u4e2a\u7248\u672c\u4e4b\u95f4\u6765\u56de\u6bd4\u8f83\uff0c\u59cb\u7ec8\u60f3\u628a\u8fdc\u5904\u90a3\u4e00\u58f0\u54b3\u55fd\u53bb\u6389\u3002\u8fd9\u4e00\u671f\u63a8\u8fdf\u4e86\u3002"},{"id":"E09","month":8,"project":"\u58f0\u97f3\u5730\u56fe","stage":"\u4ea4\u4ed8","title":"\u4e00\u5f20\u53ef\u4ee5\u6298\u8fdb\u53e3\u888b\u7684\u5730\u56fe","body":"\u8865\u4e86\u8def\u53e3\u7684\u8f6c\u5411\u63d0\u793a\uff0c\u7559\u4e0b\u4e09\u4e2a\u6700\u5bb9\u6613\u5206\u8fa8\u7684\u58f0\u97f3\u3002\u7b2c\u4e8c\u8f6e\u8bd5\u8d70\u540e\uff0c\u5370\u51fa\u7b2c\u4e00\u645e\u6298\u9875\u3002"},{"id":"E10","month":9,"title":"\u56de\u5bb6\u8def\u4e0a\uff0c\u4e0d\u6234\u8033\u673a","body":"\u548c\u670b\u53cb\u7ea6\u597d\u6bcf\u5468\u6709\u4e00\u6b21\u4e0d\u5e26\u8bbe\u5907\u51fa\u95e8\u3002\u8bb0\u4f4f\u7684\u7b2c\u4e00\u4ef6\u4e8b\u662f\u4e24\u4e2a\u4eba\u8e29\u7740\u843d\u53f6\u540c\u6b65\u8d70\u8def\u7684\u8282\u594f\u3002"},{"id":"E11","month":10,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u4ea4\u4ed8","title":"\u4fdd\u7559\u4e86\u90a3\u4e00\u58f0\u54b3\u55fd","body":"\u670b\u53cb\u542c\u5b8c\u8bf4\uff0c\u597d\u50cf\u771f\u7684\u6709\u4eba\u5728\u5c4b\u6a90\u4e0b\u4e00\u8d77\u8eb2\u96e8\u3002\u5e26\u7740\u90a3\u4e00\u70b9\u6742\u97f3\uff0c\u96e8\u5b63\u7279\u8f91\u7ec8\u4e8e\u4e0a\u7ebf\u3002"},{"id":"E12","month":11,"project":"\u58f0\u97f3\u5730\u56fe","stage":"\u590d\u76d8","title":"\u6709\u4eba\u628a\u5730\u56fe\u5012\u7740\u8d70\u4e86\u4e00\u904d","body":"\u7ec8\u70b9\u53d8\u6210\u8d77\u70b9\uff0c\u9762\u5305\u5e97\u5148\u4e8e\u8f66\u7ad9\u51fa\u73b0\u3002\u7ed9\u4e0b\u4e00\u7248\u7559\u4e86\u4e00\u4e2a\u7a7a\u683c\uff0c\u8ba9\u4eba\u5199\u81ea\u5df1\u7684\u8def\u7ebf\u3002"},{"id":"E13","month":12,"title":"\u5341\u79d2\u949f\u7684\u5e74\u7ec8\u793c\u7269","body":"\u91cd\u65b0\u70e4\u4e86\u4e00\u6b21\u9762\u5305\uff0c\u628a\u51b7\u5374\u7684\u58f0\u97f3\u5f55\u4e0b\u6765\u5bc4\u7ed9\u670b\u53cb\u3002\u8fd9\u6bb5\u5f55\u97f3\u6ca1\u6709\u8fdb\u8282\u76ee\u3002"}],"life_note":"\u4e09\u6708\uff0c\u6ca1\u5e26\u5f55\u97f3\u7b14\u662f\u56e0\u4e3a\u5fd8\u4e86\u3002\u4e5d\u6708\uff0c\u7a7a\u7740\u624b\u51fa\u95e8\u6210\u4e86\u4f60\u548c\u670b\u53cb\u6bcf\u5468\u7684\u7ea6\u5b9a\u3002\u4e2d\u95f4\u9694\u7740\u4e00\u4e2a\u516d\u6708\uff0c\u4f60\u5728\u53a8\u623f\u91cc\u7ad9\u4e86\u5341\u5206\u949f\uff0c\u542c\u4e00\u5757\u9762\u5305\u6162\u6162\u51c9\u4e0b\u6765\u3002\u5230\u4e86\u5341\u4e8c\u6708\uff0c\u4f60\u628a\u90a3\u9635\u50cf\u5c0f\u96e8\u4e00\u6837\u7684\u58f0\u97f3\u88c5\u8fdb\u4e00\u6761\u6d88\u606f\uff0c\u5355\u72ec\u5bc4\u7ed9\u4e86\u670b\u53cb\u3002","questions":[{"title":"\u4ec0\u4e48\u65f6\u5019\uff0c\u4e00\u6bb5\u58f0\u97f3\u624d\u503c\u5f97\u7ed9\u522b\u4eba\u542c\uff1f","answer":"\u4e03\u6708\u526a\u5230\u7b2c\u4e94\u7248\uff0c\u4f60\u4e00\u76f4\u5728\u542c\u90a3\u58f0\u54b3\u55fd\u3002\u5341\u6708\uff0c\u670b\u53cb\u542c\u89c1\u7684\u5374\u662f\u5c4b\u6a90\u4e0b\u8fd8\u6709\u4e00\u4e2a\u4eba\u3002\u4e5f\u8bb8\u5f53\u4e00\u6bb5\u5f55\u97f3\u5df2\u7ecf\u80fd\u8ba9\u4eba\u60f3\u8c61\u81ea\u5df1\u7ad9\u5728\u54ea\u91cc\uff0c\u5c31\u503c\u5f97\u7ed9\u7b2c\u4e00\u4e2a\u542c\u4f17\u542c\u4e86\u3002\u81f3\u4e8e\u90a3\u58f0\u54b3\u55fd\u8be5\u4e0d\u8be5\u7559\uff0c\u8fd8\u5f97\u770b\u4f60\u60f3\u8ba9\u4eba\u542c\u89c1\u4e00\u573a\u96e8\uff0c\u8fd8\u662f\u4e00\u7fa4\u8eb2\u96e8\u7684\u4eba\u3002","try":"\u4e0b\u4e00\u6b21\u5148\u53d1\u4e00\u6bb5\u4e09\u5341\u79d2\u7684\u7c97\u526a\uff0c\u53ea\u95ee\u542c\u4f17\u4e00\u4e2a\u95ee\u9898\u2014\u2014\u4f60\u542c\u89c1\u81ea\u5df1\u5728\u54ea\u513f\uff1f","refs":["E05","E08","E11"]}],"portrait":[{"title":"\u4f60\u613f\u610f\u628a\u8033\u6735\u501f\u7ed9\u522b\u4eba","strength":"\u4f1a\u8ddf\u7740\u8bd5\u8d70\u7684\u4eba\u91cd\u65b0\u770b\u8def\uff0c\u4e5f\u80fd\u542c\u8fdb\u670b\u53cb\u5bf9\u6742\u97f3\u7684\u53e6\u4e00\u79cd\u89e3\u91ca\u3002\u4f60\u5f88\u5728\u610f\u522b\u4eba\u6709\u6ca1\u6709\u8fdb\u5165\u90a3\u4e2a\u573a\u666f\u3002","cost":"\u6709\u65f6\u4e5f\u628a\u6700\u540e\u7684\u51b3\u5b9a\u7559\u7ed9\u4e86\u542c\u4f17\u3002\u4e03\u6708\u7684\u4e94\u7248\u526a\u8f91\u53ef\u80fd\u662f\u4e2a\u4fe1\u53f7\uff0c\u4f46\u56db\u6708\u4f60\u81ea\u5df1\u5220\u6389\u4e86\u6240\u6709\u7247\u5934\uff0c\u8fd9\u4e2a\u5224\u65ad\u672a\u5fc5\u6bcf\u6b21\u90fd\u6210\u7acb\u3002","try":"\u4e0b\u6b21\u8bf7\u4eba\u8bd5\u542c\u4e4b\u524d\uff0c\u5148\u5199\u4e0b\u81ea\u5df1\u6700\u60f3\u7559\u4e0b\u7684\u4e00\u79d2\u3002","refs":["E06","E11","E08","E05"]}],"letter":["\u8fd8\u8bb0\u5f97\u6865\u4e0a\u90a3\u9635\u98ce\u5417\uff1f\u5b83\u628a\u8f6e\u8239\u5439\u6ca1\u4e86\uff0c\u5012\u662f\u8ba9\u4e00\u6761\u65e7\u56f4\u5dfe\u6709\u4e86\u65b0\u7684\u7528\u5904\u3002","\u7ffb\u5230\u6700\u540e\uff0c\u6211\u6700\u559c\u6b22\u90a3\u5f20\u88ab\u5012\u7740\u8d70\u4e86\u4e00\u904d\u7684\u5730\u56fe\u3002\u4f60\u82b1\u4e86\u90a3\u4e48\u4e45\u624d\u628a\u6bcf\u4e2a\u8def\u53e3\u90fd\u6807\u6e05\u695a\uff0c\u6709\u4eba\u62ff\u5230\u624b\uff0c\u7b2c\u4e00\u4ef6\u4e8b\u5c31\u662f\u4ece\u7ec8\u70b9\u51fa\u53d1\u3002\u771f\u597d\u3002","\u660e\u5e74\u4e5f\u7559\u51e0\u6b21\u7a7a\u7740\u624b\u7684\u6563\u6b65\u5427\u3002\u54ea\u6015\u4ec0\u4e48\u90fd\u6ca1\u5f55\u5230\uff0c\u90a3\u6761\u8def\u4f60\u4e5f\u8d70\u8fc7\u3002"]}</script>
+<script type="application/json" id="story">{"year":2025,"through":12,"scope":"\u6839\u636e\u4e00\u4efd\u865a\u6784\u7684\u58f0\u97f3\u65e5\u8bb0\u6574\u7406\u3002\u6309\u4e8b\u60c5\u53d1\u751f\u7684\u6708\u4efd\u5f52\u6863\uff0c\u540c\u4e00\u4ef6\u4e8b\u53ea\u8bb0\u4e00\u6b21\u3002","title":["\u628a\u57ce\u5e02\uff0c","\u542c\u4e86\u4e00\u904d\u3002"],"lead":"\u4f60\u8bf4\u60f3\u5f55\u4e0b\u6574\u5ea7\u57ce\u3002\u6211\u6700\u60f3\u542c\u7684\uff0c\u662f\u4f60\u820d\u4e0d\u5f97\u5220\u7684\u90a3\u5341\u79d2\u3002\u9762\u5305\u521a\u51fa\u7089\uff0c\u5916\u76ae\u8fd8\u5728\u8f7b\u8f7b\u54cd\u3002","events":[{"id":"E01","month":1,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u5c1d\u8bd5","title":"\u7b2c\u4e00\u6761\u5f55\u97f3\uff0c\u5168\u662f\u98ce","body":"\u7ad9\u5728\u6865\u4e0a\u7b49\u4e86\u534a\u5c0f\u65f6\uff0c\u8f6e\u8239\u5728\u98ce\u91cc\u53ea\u5269\u4e00\u4e2a\u6a21\u7cca\u7684\u4f4e\u97f3\u3002\u56de\u5bb6\u7528\u65e7\u56f4\u5dfe\u7f1d\u4e86\u9632\u98ce\u5957\u3002"},{"id":"E02","month":2,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u5c1d\u8bd5","title":"\u540c\u4e00\u8def\u53e3\uff0c\u65e9\u665a\u4e24\u6b21","body":"\u65e9\u6668\u662f\u5377\u5e18\u95e8\uff0c\u665a\u4e0a\u662f\u5378\u8d27\u7684\u5c0f\u8f66\u3002\u628a\u4e24\u6bb5\u58f0\u97f3\u63a5\u5728\u4e00\u8d77\uff0c\u7b2c\u4e00\u6b21\u542c\u51fa\u4e86\u65f6\u95f4\u3002"},{"id":"E03","month":3,"project":"\u58f0\u97f3\u5730\u56fe","stage":"\u8ba8\u8bba","title":"\u4e00\u6761\u8def\u53ef\u4ee5\u9760\u8033\u6735\u8ba4\u51fa\u6765\u5417\uff1f","body":"\u753b\u4e0b\u4ece\u8f66\u7ad9\u5230\u9762\u5305\u5e97\u7684\u516d\u4e2a\u8def\u53e3\u3002\u51b3\u5b9a\u5148\u62ff\u6389\u5730\u540d\uff0c\u8bf7\u670b\u53cb\u53ea\u542c\u58f0\u97f3\u731c\u65b9\u5411\u3002"},{"id":"E04","month":3,"title":"\u6563\u6b65\u4e5f\u53ef\u4ee5\u7a7a\u7740\u624b","body":"\u5fd8\u4e86\u5e26\u5f55\u97f3\u7b14\u3002\u8d70\u8fc7\u82b1\u5e02\u7684\u65f6\u5019\uff0c\u624d\u53d1\u89c9\u81ea\u5df1\u5df2\u7ecf\u5f88\u4e45\u6ca1\u6709\u505c\u4e0b\u6765\u6311\u4e00\u675f\u82b1\u3002"},{"id":"E05","month":4,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u4ea4\u4ed8","title":"\u53d1\u51fa\u7b2c\u4e00\u671f\uff0c\u4e24\u5206\u534a\u949f","body":"\u628a\u5907\u9009\u7684\u4e03\u4e2a\u7247\u5934\u5168\u5220\u6389\uff0c\u8ba9\u6e05\u6668\u5f00\u95e8\u7684\u58f0\u97f3\u76f4\u63a5\u5f00\u59cb\u3002\u7b2c\u4e00\u6b21\u628a\u94fe\u63a5\u53d1\u7ed9\u670b\u53cb\u3002"},{"id":"E06","month":5,"project":"\u58f0\u97f3\u5730\u56fe","stage":"\u5c1d\u8bd5","title":"\u628a\u8ff7\u8def\u7684\u5730\u65b9\u5708\u51fa\u6765","body":"\u4e24\u4f4d\u8bd5\u8d70\u7684\u670b\u53cb\u90fd\u5728\u7b2c\u4e09\u4e2a\u8def\u53e3\u62d0\u9519\u4e86\u5f2f\u3002\u539f\u6765\u9694\u58c1\u8857\u4e5f\u6709\u4e00\u5bb6\u7528\u94dc\u94c3\u7684\u5e97\u3002"},{"id":"E07","month":6,"title":"\u5b66\u4f1a\u542c\u9762\u5305\u51b7\u5374","body":"\u7b2c\u4e00\u6b21\u70e4\u51fa\u4e86\u8106\u58f3\u3002\u5728\u53a8\u623f\u5b89\u9759\u5730\u7ad9\u4e86\u5341\u5206\u949f\uff0c\u542c\u89c1\u4e00\u8fde\u4e32\u50cf\u5c0f\u96e8\u4e00\u6837\u7684\u58f0\u97f3\u3002"},{"id":"E08","month":7,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u5c1d\u8bd5","title":"\u96e8\u58f0\uff0c\u526a\u5230\u7b2c\u4e94\u7248","body":"\u5728\u4e94\u4e2a\u7248\u672c\u4e4b\u95f4\u6765\u56de\u6bd4\u8f83\uff0c\u59cb\u7ec8\u60f3\u628a\u8fdc\u5904\u90a3\u4e00\u58f0\u54b3\u55fd\u53bb\u6389\u3002\u8fd9\u4e00\u671f\u63a8\u8fdf\u4e86\u3002"},{"id":"E09","month":8,"project":"\u58f0\u97f3\u5730\u56fe","stage":"\u4ea4\u4ed8","title":"\u4e00\u5f20\u53ef\u4ee5\u6298\u8fdb\u53e3\u888b\u7684\u5730\u56fe","body":"\u8865\u4e86\u8def\u53e3\u7684\u8f6c\u5411\u63d0\u793a\uff0c\u7559\u4e0b\u4e09\u4e2a\u6700\u5bb9\u6613\u5206\u8fa8\u7684\u58f0\u97f3\u3002\u7b2c\u4e8c\u8f6e\u8bd5\u8d70\u540e\uff0c\u5370\u51fa\u7b2c\u4e00\u645e\u6298\u9875\u3002"},{"id":"E10","month":9,"title":"\u56de\u5bb6\u8def\u4e0a\uff0c\u4e0d\u6234\u8033\u673a","body":"\u548c\u670b\u53cb\u7ea6\u597d\u6bcf\u5468\u6709\u4e00\u6b21\u4e0d\u5e26\u8bbe\u5907\u51fa\u95e8\u3002\u8bb0\u4f4f\u7684\u7b2c\u4e00\u4ef6\u4e8b\u662f\u4e24\u4e2a\u4eba\u8e29\u7740\u843d\u53f6\u540c\u6b65\u8d70\u8def\u7684\u8282\u594f\u3002"},{"id":"E11","month":10,"project":"\u8857\u89d2\u7535\u53f0","stage":"\u4ea4\u4ed8","title":"\u4fdd\u7559\u4e86\u90a3\u4e00\u58f0\u54b3\u55fd","body":"\u670b\u53cb\u542c\u5b8c\u8bf4\uff0c\u597d\u50cf\u771f\u7684\u6709\u4eba\u5728\u5c4b\u6a90\u4e0b\u4e00\u8d77\u8eb2\u96e8\u3002\u5e26\u7740\u90a3\u4e00\u70b9\u6742\u97f3\uff0c\u96e8\u5b63\u7279\u8f91\u7ec8\u4e8e\u4e0a\u7ebf\u3002"},{"id":"E12","month":11,"project":"\u58f0\u97f3\u5730\u56fe","stage":"\u590d\u76d8","title":"\u6709\u4eba\u628a\u5730\u56fe\u5012\u7740\u8d70\u4e86\u4e00\u904d","body":"\u7ec8\u70b9\u53d8\u6210\u8d77\u70b9\uff0c\u9762\u5305\u5e97\u5148\u4e8e\u8f66\u7ad9\u51fa\u73b0\u3002\u7ed9\u4e0b\u4e00\u7248\u7559\u4e86\u4e00\u4e2a\u7a7a\u683c\uff0c\u8ba9\u4eba\u5199\u81ea\u5df1\u7684\u8def\u7ebf\u3002"},{"id":"E13","month":12,"title":"\u5341\u79d2\u949f\u7684\u5e74\u7ec8\u793c\u7269","body":"\u91cd\u65b0\u70e4\u4e86\u4e00\u6b21\u9762\u5305\uff0c\u628a\u51b7\u5374\u7684\u58f0\u97f3\u5f55\u4e0b\u6765\u5bc4\u7ed9\u670b\u53cb\u3002\u8fd9\u6bb5\u5f55\u97f3\u6ca1\u6709\u8fdb\u8282\u76ee\u3002"}],"life_note":"\u4e09\u6708\uff0c\u6ca1\u5e26\u5f55\u97f3\u7b14\u662f\u56e0\u4e3a\u5fd8\u4e86\u3002\u4e5d\u6708\uff0c\u7a7a\u7740\u624b\u51fa\u95e8\u6210\u4e86\u4f60\u548c\u670b\u53cb\u6bcf\u5468\u7684\u7ea6\u5b9a\u3002\u4e2d\u95f4\u9694\u7740\u4e00\u4e2a\u516d\u6708\uff0c\u4f60\u5728\u53a8\u623f\u91cc\u7ad9\u4e86\u5341\u5206\u949f\uff0c\u542c\u4e00\u5757\u9762\u5305\u6162\u6162\u51c9\u4e0b\u6765\u3002\u5230\u4e86\u5341\u4e8c\u6708\uff0c\u4f60\u628a\u90a3\u9635\u50cf\u5c0f\u96e8\u4e00\u6837\u7684\u58f0\u97f3\u88c5\u8fdb\u4e00\u6761\u6d88\u606f\uff0c\u5355\u72ec\u5bc4\u7ed9\u4e86\u670b\u53cb\u3002","questions":[{"title":"\u4ec0\u4e48\u65f6\u5019\uff0c\u4e00\u6bb5\u58f0\u97f3\u624d\u503c\u5f97\u7ed9\u522b\u4eba\u542c\uff1f","answer":"\u4e03\u6708\u526a\u5230\u7b2c\u4e94\u7248\uff0c\u4f60\u4e00\u76f4\u5728\u542c\u90a3\u58f0\u54b3\u55fd\u3002\u5341\u6708\uff0c\u670b\u53cb\u542c\u89c1\u7684\u5374\u662f\u5c4b\u6a90\u4e0b\u8fd8\u6709\u4e00\u4e2a\u4eba\u3002\u4e5f\u8bb8\u5f53\u4e00\u6bb5\u5f55\u97f3\u5df2\u7ecf\u80fd\u8ba9\u4eba\u60f3\u8c61\u81ea\u5df1\u7ad9\u5728\u54ea\u91cc\uff0c\u5c31\u503c\u5f97\u7ed9\u7b2c\u4e00\u4e2a\u542c\u4f17\u542c\u4e86\u3002\u81f3\u4e8e\u90a3\u58f0\u54b3\u55fd\u8be5\u4e0d\u8be5\u7559\uff0c\u8fd8\u5f97\u770b\u4f60\u60f3\u8ba9\u4eba\u542c\u89c1\u4e00\u573a\u96e8\uff0c\u8fd8\u662f\u4e00\u7fa4\u8eb2\u96e8\u7684\u4eba\u3002","try":"\u4e0b\u4e00\u6b21\u5148\u53d1\u4e00\u6bb5\u4e09\u5341\u79d2\u7684\u7c97\u526a\uff0c\u53ea\u95ee\u542c\u4f17\u4e00\u4e2a\u95ee\u9898\u2014\u2014\u4f60\u542c\u89c1\u81ea\u5df1\u5728\u54ea\u513f\uff1f","refs":["E05","E08","E11"]}],"portrait":[{"title":"\u4f60\u542c\u5f97\u89c1\u522b\u4eba\u542c\u5230\u4e86\u4ec0\u4e48","strength":"\u6709\u4eba\u62ff\u7740\u4f60\u7684\u5730\u56fe\u5012\u7740\u8d70\uff0c\u4f60\u5c31\u8ddf\u7740\u4ed6\uff0c\u628a\u719f\u6089\u7684\u8def\u53c8\u8d70\u4e86\u4e00\u904d\u3002\u6362\u4f5c\u6211\uff0c\u53ef\u80fd\u5148\u5fd9\u7740\u89e3\u91ca\u8d77\u70b9\u5728\u54ea\u513f\u3002","cost":"\u4e0d\u8fc7\uff0c\u4e03\u6708\u90a3\u6bb5\u96e8\u58f0\u526a\u5230\u7b2c\u4e94\u7248\uff0c\u6211\u6709\u70b9\u60f3\u95ee\uff0c\u4f60\u81ea\u5df1\u6700\u559c\u6b22\u54ea\u4e00\u7248\uff1f\u56db\u6708\u5220\u7247\u5934\u7684\u65f6\u5019\uff0c\u4f60\u5012\u662f\u5f88\u5e72\u8106\u3002","try":"\u4e0b\u6b21\u8bf7\u4eba\u8bd5\u542c\u4e4b\u524d\uff0c\u5148\u5199\u4e0b\u81ea\u5df1\u6700\u60f3\u7559\u4e0b\u7684\u4e00\u79d2\u3002","refs":["E06","E11","E08","E05"]}],"letter":["\u8fd8\u8bb0\u5f97\u6865\u4e0a\u90a3\u9635\u98ce\u5417\uff1f\u5b83\u628a\u8f6e\u8239\u5439\u6ca1\u4e86\uff0c\u5012\u662f\u8ba9\u4e00\u6761\u65e7\u56f4\u5dfe\u6709\u4e86\u65b0\u7684\u7528\u5904\u3002","\u7ffb\u5230\u6700\u540e\uff0c\u6211\u6700\u559c\u6b22\u90a3\u5f20\u88ab\u5012\u7740\u8d70\u4e86\u4e00\u904d\u7684\u5730\u56fe\u3002\u4f60\u82b1\u4e86\u90a3\u4e48\u4e45\u624d\u628a\u6bcf\u4e2a\u8def\u53e3\u90fd\u6807\u6e05\u695a\uff0c\u6709\u4eba\u62ff\u5230\u624b\uff0c\u7b2c\u4e00\u4ef6\u4e8b\u5c31\u662f\u4ece\u7ec8\u70b9\u51fa\u53d1\u3002\u771f\u597d\u3002","\u660e\u5e74\u4e5f\u7559\u51e0\u6b21\u7a7a\u7740\u624b\u7684\u6563\u6b65\u5427\u3002\u54ea\u6015\u4ec0\u4e48\u90fd\u6ca1\u5f55\u5230\uff0c\u90a3\u6761\u8def\u4f60\u4e5f\u8d70\u8fc7\u3002"]}</script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), D=JSON.parse($('#story').textContent), root=document.documentElement;
@@ -275,7 +323,7 @@ const num=n=>String(n).padStart(2,'0'),events=D.events.sort((a,b)=>a.month-b.mon
 document.title='AI 年度报告 · '+D.year+' · '+D.title.join('');$('#edition').textContent=D.year+'　/　YEAR IN REVIEW';
 for(let line of D.title)make($('h1'),'span',line);
 if(Math.max(...D.title.map(t=>Array.from(t).length))>6)$('h1').style.fontSize='clamp(34px,5vw,80px)';
-$('#lead').textContent=D.lead;$('#scope').textContent=D.scope+'　共收录 '+events.length+' 件事。'+(!D.activity&&new Set(events.map(e=>e.month)).size<D.through?'虚线月份暂无记录。':'');
+$('#lead').textContent=D.lead;$('#scope').textContent=D.scope+' 共记下 '+events.length+' 件事。'+(!D.activity&&new Set(events.map(e=>e.month)).size<D.through?'虚线月份暂无记录。':'');
 if(D.through<12)$('#letter h2').textContent='写给此刻的你';
 // The illustrated edition is self-contained. Images are attached only to reviewed events.
 const photos=D.frames||[], eventMap=new Map(events.map(e=>[e.id,e]));
@@ -311,7 +359,7 @@ function addThreads(){
     b.onclick=()=>go(event.month,event.id);
    }
   }
-  const summary=make(box,'div',undefined,'resolve');make(summary,'b','结果');make(summary,'p',t.summary);
+  const summary=make(box,'div',undefined,'resolve');make(summary,'b','后来');make(summary,'p',t.summary);
  }
  const seen=new Set();
  D.threads.forEach((t,i)=>{
@@ -440,7 +488,7 @@ if(D.activity){
  activityMonth.setAttribute('aria-live','polite')
 }
 function entry(box,e){
- let el=make(box,'article',undefined,'panel');el.dataset.eid=e.id;make(el,'div',num(e.month)+' 月　/　'+(e.project?e.project+' · '+e.stage:'日常')+'　·　'+e.id,'eyebrow');if(e.sources){
+ let el=make(box,'article',undefined,'panel');el.dataset.eid=e.id;make(el,'div',num(e.month)+' 月　/　'+(e.project?e.project+' · '+e.stage:'日常'),'eyebrow');if(e.sources){
    const tags=make(el,'div',undefined,'recordTags');for(const source of e.sources)make(tags,'span',source,source.toLowerCase())
  }
  make(el,'h3',e.title);make(el,'p',e.body);
@@ -491,16 +539,48 @@ for(let [name,rows] of projects){
  }
 }
 if(!count)$('#projects .intro').textContent='授权记录中暂无可归类的项目。';
+const menu=$('#chapters'),toc=$('#toc');
+function menuState(open){toc.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}
+menu.onclick=()=>{menuState(!toc.classList.contains('open'));if(toc.classList.contains('open'))toc.querySelector('a').focus({preventScroll:true})};
+document.addEventListener('click',ev=>{if(!menu.contains(ev.target))menuState(false)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&toc.classList.contains('open')){menuState(false);menu.focus()}});
+$('header').addEventListener('focusout',ev=>{if(ev.relatedTarget&&!$('header').contains(ev.relatedTarget))menuState(false)});
+if(D.activity)$('div.activity').after($('#scope'));
 for(let group of ['questions','portrait']){
- for(let item of D[group]){
- let panel=make($('#'+group+' .grid'),'article',undefined,'panel');make(panel,'h3',item.title);
- for(let [key,label] of [['answer','一种可能的答案'],['strength','可贵之处'],['cost','可能的代价'],['try','下次可以试试']]){
- if(item[key]){make(panel,'h4',label);make(panel,'p',item[key])}}
- for(let r of item.refs){let e=events.find(ev=>ev.id===r),btn=make(panel,'button',e.month+' 月 · '+r,'evidence');btn.onclick=()=>go(e.month,r)}
- }}
+ const list=$('#'+group+' .grid'),items=D[group],choose=group==='portrait'&&items.length>1;
+ const controls=choose?make(list,'div',undefined,'thoughts'):null;
+ if(controls){controls.setAttribute('role','group');controls.setAttribute('aria-label','切换印象')}
+ items.forEach((item,i)=>{
+  const panel=make(list,'article',undefined,'panel');
+  if(choose){
+   panel.hidden=i!==0;panel.id='thought-'+i;
+   const button=make(controls,'button',num(i+1));
+   button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-label',item.title);
+   button.setAttribute('aria-pressed',String(!i));button.title=item.title;
+   button.onclick=()=>{
+    Array.from(controls.children).forEach((el,j)=>{
+     el.setAttribute('aria-pressed',String(i===j));$('#thought-'+j).hidden=i!==j
+    })
+   };
+  }
+  make(panel,'h3',item.title);
+  for(let key of ['answer','strength','cost','try'])if(item[key])make(panel,'p',item[key],key==='try'?'prompt-next':'');
+  const refs=make(panel,'details',undefined,'sources');
+  make(refs,'summary',group==='portrait'?'我为什么这么想？':'回到那几次对话');
+  for(let r of item.refs){
+   const e=eventMap.get(r),btn=make(refs,'button',e.month+' 月　'+e.title+' ↗','evidence');
+   btn.onclick=()=>go(e.month,r)
+  }
+ });
+}
 for(let id of ['life','questions','portrait'])if(!$('#'+id+' .grid').children.length)make($('#'+id+' .grid'),'p',id==='life'?'这一部分未收录日常片段。':'目前的记录不足以支持判断。');
 for(let line of D.letter)make($('#letter'),'p',line);
 if(photos.length)addFilm();
+else if($('#life .grid').children.length>6){
+ const fold=make($('#life'),'details'),rows=Array.from($('#life .grid').children);
+ make(fold,'summary','再翻 '+(rows.length-4)+' 件小事');
+ const extra=make(fold,'div',undefined,'grid');rows.slice(4).forEach(e=>extra.append(e))
+}
 if(count||photos.length)projectScene(count);
 
 // Original procedural cover illustrations. Keep all drawing coordinates in a fixed view box.

@@ -21,11 +21,11 @@ def demo_edition(name, story):
     """Alternate openings for the same fictional year. Never applied to personal inputs."""
     if name == "code":
         return dict(story, title=["那七行数据，", "找到了。"],
-                    lead="四月，你靠计算器才发现表格少了七行。十月，你写的测试已经能查出少一行又多一行的情况。",
+                    lead="还记得四月那七行数据吗？十一月准备面试，你删了那句「我热爱用技术解决复杂问题」，开口就讲了这件事。",
                     threads=[story["threads"][2], *story["threads"][:2]])
     if name == "growth":
         return dict(story, title=["这一次，", "我举手了。"],
-                    lead="一月的组会，读完十二篇论文的你只说了句「还在看」。三月，讲到第二个公式时，你举起手说，等一下，这里我没懂。")
+                    lead="我喜欢三月的这个小插曲。你说第二个公式没看懂，主讲人往前翻了两页。原来，他也跳了一步。")
     return story
 
 

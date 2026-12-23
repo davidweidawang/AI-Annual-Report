@@ -42,3 +42,11 @@ outputs/
 !showcase/growth.webp
 !site/index.html
 _site/
+!site/player.html
+*.mp3
+*.wav
+*.dat
+!site/audio/research.mp3
+!site/audio/code.mp3
+!site/audio/growth.mp3
+!site/audio/music.mp3

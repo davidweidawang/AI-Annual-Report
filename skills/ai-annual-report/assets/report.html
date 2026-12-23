@@ -242,13 +242,61 @@ p.activity{font-size:16px;color:var(--fg)}
 
 .brand{letter-spacing:0;font-family:system-ui,"PingFang SC",sans-serif}.wordmark{font:600 15px/1 Arial,sans-serif;color:var(--dim);letter-spacing:-.03em}
 @media(max-width:1150px){.wordmark{display:none}}
+
+/* A quieter reading view. Keep chapter navigation within reach on small screens. */
+:root{--reading:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header .bar{position:relative}
+.chapter{padding-block:clamp(50px,6.8vw,100px)}
+.chapter>.eyebrow{font:550 14px/1.6 var(--reading);letter-spacing:.04em}
+.chapter>h2{font-size:clamp(29px,3.6vw,52px);line-height:1.32;margin:12px 0 26px}
+.panel p,.intro,#lead{line-height:1.85;text-wrap:pretty}
+.chapter .intro{margin-top:0}
+.panel h3{line-height:1.45}
+.panel .eyebrow{letter-spacing:.025em;font:500 14px/1.5 var(--reading)}
+.dual:not(.illustrated) .hero .secondary{background:none}
+.tools #chapters{display:none}
+#portrait .grid,#questions .grid{display:block;max-width:860px;margin:0 auto}
+#portrait>.eyebrow,#portrait>h2,#portrait>.intro{max-width:860px;margin-inline:auto}
+#portrait .panel,#questions .panel{border:0;border-top:1px solid var(--line);background:none;padding:24px 0 32px;border-radius:0}
+#portrait .panel[hidden]{display:none!important}
+#portrait .panel h3,#questions .panel h3{margin:0 0 16px;font-size:clamp(23px,2.2vw,32px)}
+#portrait .panel p,#questions .panel p{font-size:clamp(16px,1.35vw,19px);color:var(--fg);margin-bottom:16px;max-width:43em}
+#portrait .panel p.prompt-next,#questions .panel p.prompt-next{border-left:2px solid var(--accent);padding:3px 0 3px 18px;color:var(--dim);margin:22px 0}
+#portrait .grid .sources,#questions .grid .sources{border:0;background:none;padding:0;margin:0}
+.sources summary{font:500 15px/1.7 var(--reading);cursor:pointer;color:var(--accent);display:list-item}
+.sources .evidence{display:block;margin:10px 0;padding:6px 0;line-height:1.55;font-size:15px;text-align:left}
+.thoughts{display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.thoughts button{min-width:44px;border:1px solid var(--line);border-radius:32px;padding:6px 15px;font:550 14px/1.65 var(--reading);color:var(--dim)}
+.thoughts [aria-pressed=true]{background:var(--accent);border-color:transparent;color:var(--on)}
+#letter p{font-size:clamp(18px,1.6vw,23px);margin:20px 0}
+#letter{max-width:760px}
+#letter .eyebrow,#portrait>.eyebrow{display:flex;align-items:center;gap:10px}
+#letter .eyebrow:before,#portrait>.eyebrow:before{content:'✦';font-size:22px}
+#scope{font-size:14px;margin:18px 0 0}
+#months .trend{margin-top:6px;font-size:clamp(18px,1.6vw,23px)}
+#months .key{flex-wrap:wrap}
+#portrait .panel:not([hidden]){animation:arrive .38s ease both}
+@keyframes arrive{from{opacity:.35;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){#portrait .panel:not([hidden]){animation:none}}
+@media(max-width:1070px){
+ header nav{display:none} .tools #chapters{display:grid;place-items:center;font-size:18px}
+ header nav.open{display:grid;position:absolute;right:0;top:calc(100% - 4px);min-width:156px;padding:10px;gap:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px #0003;z-index:12}
+ header nav a{padding:8px 20px;font-size:16px}header nav.open{max-height:calc(100svh - 90px);overflow:auto}
+}
+@media(max-width:490px){
+ .bar .brand{font-size:15px;gap:4px}.bar .brand svg{width:22px}
+ .bar .tools{gap:5px}
+ #portrait .panel,#questions .panel{padding-bottom:18px}
+ .tools #chapters{font-size:16px}
+}
+@media(max-width:365px){.bar .brand svg{display:none}.bar .tools{gap:3px}.tools select{padding:0 19px 0 7px}.tools label:after{right:5px}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#cover"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><ellipse cx="16" cy="16" rx="6" ry="14"/><ellipse cx="16" cy="16" rx="6" ry="14" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="6" ry="14" transform="rotate(120 16 16)"/></svg>AI 年度报告</a>
-<nav><a href="#months">逐月</a><a href="#life">日常</a><a href="#projects">项目</a><a href="#questions">追问</a><a href="#portrait">画像</a><a href="#letter">来信</a></nav>
-<div class="tools"><label><select id="theme" aria-label="视觉主题"><option value="signal">深空频谱</option><option value="paper">日落纸刊</option><option value="pop">撞色唱片</option></select></label><button id="pause" aria-label="暂停动效">Ⅱ</button></div>
+<nav id="toc" aria-label="年报目录"><a href="#months">逐月</a><a href="#life">日常</a><a href="#projects">项目</a><a href="#questions">问题</a><a href="#portrait">我眼里的你</a><a href="#letter">给你的信</a></nav>
+<div class="tools"><label><select id="theme" aria-label="视觉主题"><option value="signal">深空频谱</option><option value="paper">日落纸刊</option><option value="pop">撞色唱片</option></select></label><button id="pause" aria-label="暂停动效">Ⅱ</button><button id="chapters" type="button" aria-label="目录" aria-expanded="false" aria-controls="toc">☰</button></div>
 </div></header>
 <main class="wrap">
 <section id="cover">
@@ -256,15 +304,15 @@ p.activity{font-size:16px;color:var(--fg)}
 <div class="art"><canvas width="1440" height="1260" aria-hidden="true"></canvas></div>
 <div class="copy"><div class="label"><span id="edition"></span><span class="tag">~LABEL~</span></div>
 <h1></h1><p id="lead"></p>
-<div class="actions"><a class="cta" href="#months">开始回放 <span>↓</span></a><a class="secondary" href="#projects">项目全景　↗</a></div></div>
+<div class="actions"><a class="cta" href="#months">一起翻翻 <span>↓</span></a><a class="secondary" href="#projects">看项目　↗</a></div></div>
 </div>
 <div class="rail" id="rail"><strong>月度索引</strong></div></section>
-<section class="chapter" id="months"><div class="eyebrow">01　/　REPLAY</div><h2>这一年，逐月翻开</h2><p class="intro" id="scope"></p><div class="months"></div><div class="grid" id="entries" aria-live="polite"></div></section>
-<section class="chapter" id="life"><div class="eyebrow">02　/　OFF THE CLOCK</div><h2>项目之外</h2><div class="grid"></div></section>
-<section class="chapter" id="projects"><div class="eyebrow">03　/　PROJECT INDEX</div><h2>项目全景</h2><div class="stats"></div><p class="intro">每件事只计入一个主项目。带圆点的月份有记录，点击回看当月，展开项目看各阶段。交付按事件计，不代表项目已完结。</p><div id="matrix"></div></section>
-<section class="chapter" id="questions"><div class="eyebrow">04　/　OPEN QUESTIONS</div><h2>反复出现的问题</h2><div class="grid"></div></section>
-<section class="chapter" id="portrait"><div class="eyebrow">05　/　PORTRAIT</div><h2>记录里看见的你</h2><p class="intro">这些是根据片段做出的推测。点月份可以回看依据，也可以保留不同的理解。</p><div class="grid"></div></section>
-<section class="chapter" id="letter"><div class="eyebrow">06　/　DEAR YOU</div><h2>写给年末的你</h2></section>
+<section class="chapter" id="months"><div class="eyebrow">01　逐月回顾</div><h2>这一年，你都在忙什么？</h2><p class="intro" id="scope"></p><div class="months"></div><div class="grid" id="entries" aria-live="polite"></div></section>
+<section class="chapter" id="life"><div class="eyebrow">02　日常</div><h2>还有这些小事</h2><div class="grid"></div></section>
+<section class="chapter" id="projects"><div class="eyebrow">03　项目</div><h2>那些想法，后来呢？</h2><div class="stats"></div><p class="intro">点亮的月份可以回看。每件事只算进一个项目，同一个项目可以交付好几次。</p><div id="matrix"></div></section>
+<section class="chapter" id="questions"><div class="eyebrow">04　聊过不止一次</div><h2>有些问题，你又问了一遍</h2><div class="grid"></div></section>
+<section class="chapter" id="portrait"><div class="eyebrow">05　人物画像</div><h2>我眼里的你</h2><p class="intro">只凭这些对话，我可能猜错了。你读读看，像你吗？</p><div class="grid"></div></section>
+<section class="chapter" id="letter"><div class="eyebrow">最后，想写封信给你</div><h2>见字如面</h2></section>
 </main><footer class="wrap"><span>AI 年度报告　·　~LABEL~</span><a href="#cover">回到封面 ↑</a></footer>
 <script type="application/json" id="story">~DATA~</script>
 <script>
@@ -275,7 +323,7 @@ const num=n=>String(n).padStart(2,'0'),events=D.events.sort((a,b)=>a.month-b.mon
 document.title='AI 年度报告 · '+D.year+' · '+D.title.join('');$('#edition').textContent=D.year+'　/　YEAR IN REVIEW';
 for(let line of D.title)make($('h1'),'span',line);
 if(Math.max(...D.title.map(t=>Array.from(t).length))>6)$('h1').style.fontSize='clamp(34px,5vw,80px)';
-$('#lead').textContent=D.lead;$('#scope').textContent=D.scope+'　共收录 '+events.length+' 件事。'+(!D.activity&&new Set(events.map(e=>e.month)).size<D.through?'虚线月份暂无记录。':'');
+$('#lead').textContent=D.lead;$('#scope').textContent=D.scope+' 共记下 '+events.length+' 件事。'+(!D.activity&&new Set(events.map(e=>e.month)).size<D.through?'虚线月份暂无记录。':'');
 if(D.through<12)$('#letter h2').textContent='写给此刻的你';
 // The illustrated edition is self-contained. Images are attached only to reviewed events.
 const photos=D.frames||[], eventMap=new Map(events.map(e=>[e.id,e]));
@@ -311,7 +359,7 @@ function addThreads(){
     b.onclick=()=>go(event.month,event.id);
    }
   }
-  const summary=make(box,'div',undefined,'resolve');make(summary,'b','结果');make(summary,'p',t.summary);
+  const summary=make(box,'div',undefined,'resolve');make(summary,'b','后来');make(summary,'p',t.summary);
  }
  const seen=new Set();
  D.threads.forEach((t,i)=>{
@@ -440,7 +488,7 @@ if(D.activity){
  activityMonth.setAttribute('aria-live','polite')
 }
 function entry(box,e){
- let el=make(box,'article',undefined,'panel');el.dataset.eid=e.id;make(el,'div',num(e.month)+' 月　/　'+(e.project?e.project+' · '+e.stage:'日常')+'　·　'+e.id,'eyebrow');if(e.sources){
+ let el=make(box,'article',undefined,'panel');el.dataset.eid=e.id;make(el,'div',num(e.month)+' 月　/　'+(e.project?e.project+' · '+e.stage:'日常'),'eyebrow');if(e.sources){
    const tags=make(el,'div',undefined,'recordTags');for(const source of e.sources)make(tags,'span',source,source.toLowerCase())
  }
  make(el,'h3',e.title);make(el,'p',e.body);
@@ -491,16 +539,48 @@ for(let [name,rows] of projects){
  }
 }
 if(!count)$('#projects .intro').textContent='授权记录中暂无可归类的项目。';
+const menu=$('#chapters'),toc=$('#toc');
+function menuState(open){toc.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}
+menu.onclick=()=>{menuState(!toc.classList.contains('open'));if(toc.classList.contains('open'))toc.querySelector('a').focus({preventScroll:true})};
+document.addEventListener('click',ev=>{if(!menu.contains(ev.target))menuState(false)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&toc.classList.contains('open')){menuState(false);menu.focus()}});
+$('header').addEventListener('focusout',ev=>{if(ev.relatedTarget&&!$('header').contains(ev.relatedTarget))menuState(false)});
+if(D.activity)$('div.activity').after($('#scope'));
 for(let group of ['questions','portrait']){
- for(let item of D[group]){
- let panel=make($('#'+group+' .grid'),'article',undefined,'panel');make(panel,'h3',item.title);
- for(let [key,label] of [['answer','一种可能的答案'],['strength','可贵之处'],['cost','可能的代价'],['try','下次可以试试']]){
- if(item[key]){make(panel,'h4',label);make(panel,'p',item[key])}}
- for(let r of item.refs){let e=events.find(ev=>ev.id===r),btn=make(panel,'button',e.month+' 月 · '+r,'evidence');btn.onclick=()=>go(e.month,r)}
- }}
+ const list=$('#'+group+' .grid'),items=D[group],choose=group==='portrait'&&items.length>1;
+ const controls=choose?make(list,'div',undefined,'thoughts'):null;
+ if(controls){controls.setAttribute('role','group');controls.setAttribute('aria-label','切换印象')}
+ items.forEach((item,i)=>{
+  const panel=make(list,'article',undefined,'panel');
+  if(choose){
+   panel.hidden=i!==0;panel.id='thought-'+i;
+   const button=make(controls,'button',num(i+1));
+   button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-label',item.title);
+   button.setAttribute('aria-pressed',String(!i));button.title=item.title;
+   button.onclick=()=>{
+    Array.from(controls.children).forEach((el,j)=>{
+     el.setAttribute('aria-pressed',String(i===j));$('#thought-'+j).hidden=i!==j
+    })
+   };
+  }
+  make(panel,'h3',item.title);
+  for(let key of ['answer','strength','cost','try'])if(item[key])make(panel,'p',item[key],key==='try'?'prompt-next':'');
+  const refs=make(panel,'details',undefined,'sources');
+  make(refs,'summary',group==='portrait'?'我为什么这么想？':'回到那几次对话');
+  for(let r of item.refs){
+   const e=eventMap.get(r),btn=make(refs,'button',e.month+' 月　'+e.title+' ↗','evidence');
+   btn.onclick=()=>go(e.month,r)
+  }
+ });
+}
 for(let id of ['life','questions','portrait'])if(!$('#'+id+' .grid').children.length)make($('#'+id+' .grid'),'p',id==='life'?'这一部分未收录日常片段。':'目前的记录不足以支持判断。');
 for(let line of D.letter)make($('#letter'),'p',line);
 if(photos.length)addFilm();
+else if($('#life .grid').children.length>6){
+ const fold=make($('#life'),'details'),rows=Array.from($('#life .grid').children);
+ make(fold,'summary','再翻 '+(rows.length-4)+' 件小事');
+ const extra=make(fold,'div',undefined,'grid');rows.slice(4).forEach(e=>extra.append(e))
+}
 if(count||photos.length)projectScene(count);
 
 // Original procedural cover illustrations. Keep all drawing coordinates in a fixed view box.
