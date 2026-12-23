@@ -111,6 +111,46 @@ class ReportTests(unittest.TestCase):
         self.assertIn("写给此刻的你", text)
         self.assertNotIn("三月", text)
 
+    def test_letter_only_preserves_private_text(self):
+        with TemporaryDirectory() as tmp:
+            src, dest = Path(tmp) / "story.json", Path(tmp) / "letter.txt"
+            self.story["letter"] = ["写给三月的你，", "还记得那条路吗？"]
+            src.write_text(json.dumps(self.story), "utf-8")
+            cmd = [sys.executable, "-B", str(SCRIPTS / "render.py"), "--input",
+                   str(src), "--letter-only", "--out", str(dest)]
+            subprocess.run(cmd, check=True, capture_output=True)
+            self.assertEqual(dest.read_text("utf-8"), "写给三月的你，\n\n还记得那条路吗？\n")
+            self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+
+    def test_letter_only_rejects_other_formats(self):
+        with TemporaryDirectory() as tmp:
+            cmd = [sys.executable, "-B", str(SCRIPTS / "render.py"), "--letter-only"]
+            for args, name in [(["--demo"], "report.html"),
+                               (["--card", str(render.ASSETS / "card.json")], "card.txt"),
+                               (["--demo", "--theme", "paper"], "report.txt")]:
+                dest = Path(tmp) / name
+                result = subprocess.run(cmd + args + ["--out", str(dest)], capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse(dest.exists())
+
+    def test_letter_only_demo_matches_report(self):
+        with TemporaryDirectory() as tmp:
+            letters = set()
+            for name in ("research", "code", "growth", "music"):
+                dest = Path(tmp) / (name + ".txt")
+                subprocess.run([sys.executable, "-B", str(SCRIPTS / "render.py"),
+                                "--demo", name, "--letter-only", "--out", str(dest)],
+                               check=True, capture_output=True)
+                text = dest.read_text("utf-8")
+                self.assertTrue(text.startswith("虚构示例\n\n"))
+                full = Path(tmp) / (name + "-full.txt")
+                subprocess.run([sys.executable, "-B", str(SCRIPTS / "render.py"),
+                                "--demo", name, "--out", str(full)], check=True, capture_output=True)
+                report = full.read_text("utf-8")
+                self.assertTrue(report.endswith(text.split("\n\n", 1)[1]))
+                letters.add(text)
+            self.assertEqual(len(letters), 4)
+
     def test_text_cli(self):
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / "example.txt"

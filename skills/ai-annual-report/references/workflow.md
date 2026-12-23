@@ -60,7 +60,7 @@ python3 scripts/collect.py --year 2025 --through 12 --tz Asia/Shanghai \
 | questions | 0–8 项，每项含 title、answer、try 和 refs。把其他解释或反例放进 answer。 |
 | portrait | 0–8 项，每项含 title、strength、cost、try 和 refs。将反例写入 cost。 |
 | refs | 每条判断列 2–12 个不同且存在的事件编号。标题 ≤80 字符，判断的其他文本字段各 ≤500。不同编号仍可能同源，需要作者核查独立性。 |
-| letter | 1–10 个段落组成的数组，每段最多 600 字符。 |
+| letter | 按 SKILL.md「年度来信」写好信，每段一个字符串。年报数组支持 1–10 段，每段最多 600 字符。 |
 
 ```sh
 python3 scripts/render.py --input ~/private-recap/story.json \
@@ -73,6 +73,8 @@ python3 scripts/render.py --input ~/private-recap/story.json \
 python3 scripts/render.py --demo --out ~/private-recap/sampler.txt
 python3 scripts/render.py --input ~/private-recap/story.json --out ~/private-recap/annual-v1.txt
 ```
+
+已有完整整理稿时，运行 `python3 scripts/render.py --input story.json --letter-only --out letter.txt` 可单独保存原信。沿用原有的 `--records` 与 `--links` 核对参数。脚本只提取已写好的正文，不会重新创作。仅在聊天里写信无需准备 JSON。
 
 输出文件必须是新文件。脚本检查结构和引用，语义去重与事实核对由作者完成。默认不写原始会话链接，人物判断可回到页内事件。需要溯源时保留仓库外的私人事件对照表，不要以公开链接代替验证。
 

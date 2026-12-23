@@ -63,6 +63,12 @@ python3 skills/ai-annual-report/scripts/render.py --demo research --out sample.t
 
 [支持的导出格式与合并步骤](../skills/ai-annual-report/references/integration.md) · [编辑与插图](../skills/ai-annual-report/references/workflow.md) · [隐私检查清单](../skills/ai-annual-report/references/privacy.md)
 
+## 只想收一封信
+
+> 用 $ai-annual-report 给我写封年末来信就好。翻翻我年初聊过的事，看看它们后来怎样了。有哪件事你跟我看法不同，也想听你说说。
+
+可以直接在聊天里读。想留一份文件就加一句「另存为 TXT」。完整年报也会以一封信收尾。[读一封虚构样信](https://davidweidawang.github.io/AI-Annual-Report/growth.html#letter)
+
 ## 再看一个故事
 
 [声音日记](../showcase/annual.txt)里，有人想录下整座城市。到年底，最舍不得删的声音只有十秒钟，来自一块刚出炉的面包。[在线翻开这份声音日记](https://davidweidawang.github.io/AI-Annual-Report/music.html)，在右上角换主题。

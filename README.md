@@ -22,6 +22,8 @@
 
 > 用 $ai-annual-report 回顾我今年的 ChatGPT 和 Codex 记录。挑几件有下文的事，也写写项目之外的生活。用日落纸刊风格，最后给我写封信。
 
+也可以[只读一封信](https://davidweidawang.github.io/AI-Annual-Report/growth.html#letter)。试着问「翻翻这一年的聊天，有哪件小事让你重新认识了我？写封信告诉我。」
+
 只用你授权且能读取的记录。个人年报请留在本地。
 
 [安装与试跑](docs/guide.md) · [怎么导入聊天记录](skills/ai-annual-report/references/integration.md) · [隐私说明](skills/ai-annual-report/references/privacy.md)

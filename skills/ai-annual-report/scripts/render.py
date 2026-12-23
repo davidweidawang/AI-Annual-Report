@@ -1,4 +1,4 @@
-"""Build a TXT or HTML report, or an isolated HTML share card. Python 3.9+."""
+"""Build a TXT or HTML report, a TXT letter, or an isolated HTML share card. Python 3.9+."""
 import argparse
 import base64
 import html
@@ -18,13 +18,29 @@ DEFAULT_THEMES = {"growth": "paper", "music": "pop"}
 
 
 def demo_edition(name, story):
-    """Alternate openings for the same fictional year. Never applied to personal inputs."""
+    """Alternate openings and letters for the same fictional year. Never applied to personal inputs."""
     if name == "code":
         return dict(story, title=["那七行数据，", "找到了。"],
+                    letter=[
+                        "要是再有人请你讲讲那七行数据，我倒想替九月那个新同学争取一点出场时间。",
+                        "四月，脚本悄悄漏掉了七行。六月，你给它加了一道检查，还故意让它漏掉一行，亲眼看着测试失败。读到这里，我也觉得这下可以放心了。",
+                        "偏偏有人问，少一行，再重复一行，加起来不就刚好吗？",
+                        "我很喜欢你接下来拿了张纸，画了四行数据。你们很快就看清了原来的检查会漏掉什么。到了十一月，你把同一道题留给十二个新生。八分钟后，走上去讲那条重复记录的，正是当初问倒你的人。",
+                        "你准备面试时删掉的那句自我介绍，我赞成删。可别连这个人也剪掉了。要是我坐在对面，我最想追问的就是，你们俩后来怎么一起备的这堂课？",
+                    ],
                     lead="还记得四月那七行数据吗？十一月准备面试，你删了那句「我热爱用技术解决复杂问题」，开口就讲了这件事。",
                     threads=[story["threads"][2], *story["threads"][:2]])
     if name == "growth":
         return dict(story, title=["这一次，", "我举手了。"],
+                    letter=[
+                        "一月那次组会，我想替你改一句话。",
+                        "你读完十二篇论文，轮到你发言，只说了句「还在看」。可散会以后，在打印机旁，你用四十秒就把那两条路给同学讲明白了。",
+                        "我起先以为，你只是需要再准备一阵。翻到三月，我改主意了。读书会上，你举手说第二个公式没看懂，主讲人往前翻了两页，发现自己跳了一步。那一步，你一个人回去再读多久才会发现？",
+                        "我有点怀疑，你有时把本来可以和别人一起想的那部分，也算成了自己开口以前必须做完的功课。",
+                        "九月，新同学问，假如少一行又重复一行，怎么查得出来？你们在纸上画了四行数据。十一月，你们一起上了堂课。大家各自试了八分钟，他才上去讲。那八分钟，听课的人可以算错，可以试别的办法。你给他们留的这点时间，我也想替一月的你要一份。",
+                        "所以，一月那句话，我想只给它添半句。",
+                        "「还在看。有两条路，我想讲给你们听听。」",
+                    ],
                     lead="我喜欢三月的这个小插曲。你说第二个公式没看懂，主讲人往前翻了两页。原来，他也跳了一步。")
     return story
 
@@ -271,12 +287,14 @@ def main():
     src.add_argument("--card", type=Path, help="separate, reviewed share copy only")
     p.add_argument("--records", type=Path, help="selected private JSONL from collect.py")
     p.add_argument("--links", type=Path, help="reviewed event-to-record mapping")
+    p.add_argument("--letter-only", action="store_true", help="export only the existing letter to a new TXT file")
     p.add_argument("--theme", choices=THEMES)
     p.add_argument("--album", type=Path, help="reviewed local illustration manifest for --input HTML")
     p.add_argument("--out", type=Path, required=True, help="new .html or .txt file")
     args = p.parse_args()
     ext = args.out.suffix.lower()
     check(ext in (".html", ".txt"), "输出文件请使用 .html 或 .txt")
+    check(not args.letter_only or ext == ".txt", "单独来信请使用 .txt")
     check(ext != ".txt" or not (args.card or args.theme), "纯文字版不使用主题或分享卡参数")
     check(not (args.card and args.theme), "分享卡使用独立版式")
     check(not args.album or (args.input and ext == ".html"), "相册只用于 --input 的完整网页")
@@ -294,7 +312,11 @@ def main():
         d = weave.join(d, rows, links)
     if args.demo:
         d = demo_edition(args.demo, d)
-    if ext == ".txt":
+    if args.letter_only:
+        validate(d)
+        label = "虚构示例\n\n" if args.demo else ""
+        page = label + "\n\n".join(d["letter"]) + "\n"
+    elif ext == ".txt":
         page = text_report(d, bool(args.demo))
     else:
         album = ASSETS / "frames/album.json" if args.demo == "research" else args.album
@@ -302,7 +324,9 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8") as f:
         f.write(page)
-    if ext == ".txt":
+    if args.letter_only:
+        print("已单独保存来信。")
+    elif ext == ".txt":
         print("已生成 UTF-8 纯文字年报。")
     else:
         print("已生成离线 HTML。" if not args.card else "已生成独立分享卡。发布前请复查可识别信息。")

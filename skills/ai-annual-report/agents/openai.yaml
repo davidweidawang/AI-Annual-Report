@@ -1,4 +1,4 @@
 interface:
   display_name: "AI 年度报告"
   short_description: "合并 ChatGPT 和 Codex 聊天记录，按月回看项目、生活与个人成长"
-  default_prompt: "用 $ai-annual-report 整合我授权的 ChatGPT 和 Codex 聊天记录。先分别说明两边的覆盖范围，合并同一件事，串起跨月进展，给我一份私人互动年报。"
+  default_prompt: "用 $ai-annual-report 整合我授权的 ChatGPT 和 Codex 聊天记录。说明覆盖范围，把跨月的变化和生活小事写进私人互动年报，最后写封信，聊聊你对我的看法在哪件事上变了。"
